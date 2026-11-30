@@ -63,6 +63,28 @@
    "down": 0
   },
   {
+   "id": "6",
+   "trade": "Painters",
+   "name": "Bernard Esipira",
+   "phone": "0726071400",
+   "note": "Did my kitchen cabinets and all wardrobes",
+   "by": "264",
+   "votes": 0,
+   "up": 0,
+   "down": 0
+  },
+  {
+   "id": "5",
+   "trade": "Painters",
+   "name": "Fred",
+   "phone": "0726127156",
+   "note": "Painted my house",
+   "by": "264",
+   "votes": 0,
+   "up": 0,
+   "down": 0
+  },
+  {
    "id": "3",
    "trade": "Security",
    "name": "Lynn Zawadi",
