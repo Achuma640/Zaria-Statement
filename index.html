@@ -114,6 +114,7 @@ button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--line)
 <label for="q">Phone or plot number</label>
 <input id="q" inputmode="text" autocomplete="off" placeholder="e.g. 0722123456  or  55">
 <div class="hint">Owners of two plots can use either plot number, e.g. 33 or 34.</div>
+<div class="hint">We count visits and the plot numbers looked up, to improve the service. Phone numbers are never recorded.</div>
 <div id="msg" class="msg">Enter a phone number or plot number above.</div>
 <div id="out" hidden>
 <div class="arr" id="arr" role="alert" hidden></div>
@@ -180,12 +181,15 @@ function navMap(u,stt){stt=stt||{c:'#C0392B',e:'#7A1F16',t:''};
   g.fillText(stt.t||('Plot '+u),16,436);g.font='bold 19px Arial,sans-serif';g.fillText('R = resident   B = building',16,396);
   mp.hidden=false;hd.hidden=true;
 }
+function logUse(t,pl){try{var k='zv_lg_'+t+(pl||'');if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var up=new URLSearchParams();up.set('form-name','lookup');up.set('type',t);if(pl)up.set('plot',pl);up.set('device',/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop');fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).catch(function(){})}catch(e){}}
+logUse('visit','');
 function show(raw){
   const r=resolve(raw), msg=$('msg'), out=$('out');
   if(r.k!=='ok'){navMap('');out.hidden=true;msg.hidden=false;msg.className='msg'+(r.k==='empty'?'':' err');msg.textContent=r.k==='empty'?'Enter a phone number or plot number above.':MSG[r.k];return;}
   const u=r.u, info=D.U[u]||['',''], V=D.V[u]||{cov:Array(NC).fill(0),credit:0,rec:Array(14).fill(0),master:0};
   const mine=D.P.filter(p=>p[5]===u||p[6]===u);
   msg.hidden=true;out.hidden=false;
+  logUse('lookup',u);
   const MNF=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const nowD=new Date();let ci=(nowD.getFullYear()-2025)*12+nowD.getMonth()-4;if(nowD.getDate()<6)ci-=1;
   const cm=MN[(ci+4)%12]+"'"+String(2025+Math.floor((ci+4)/12)).slice(2);

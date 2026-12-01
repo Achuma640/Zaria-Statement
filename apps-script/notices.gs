@@ -19,6 +19,16 @@ function doPost(e) {
     ss.appendRow([new Date(), String(p.plot || ''), p.name || '', em, p.phone || '', 'Agreed to estate emails', ok2 ? em2 : '']);
     return ContentService.createTextOutput('ok');
   }
+  if (p['form-name'] === 'lookup') {
+    // Usage log: when someone opens the app ("visit") or looks up a plot ("lookup"). Plot number only, never a phone number.
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    let ls = ss.getSheetByName('Lookups');
+    if (!ls) { ls = ss.insertSheet('Lookups'); ls.appendRow(['Time', 'Type', 'Plot', 'Device']); ls.setFrozenRows(1); }
+    const t = String(p.type) === 'visit' ? 'visit' : 'lookup';
+    const pl = t === 'lookup' ? String(p.plot || '').replace(/[^0-9\-]/g, '').slice(0, 7) : '';
+    ls.appendRow([new Date(), t, pl, String(p.device || '').slice(0, 20)]);
+    return ContentService.createTextOutput('ok');
+  }
   if (p['form-name'] === 'vote') {
     const vs = SpreadsheetApp.openById(SHEET_ID).getSheetByName('WorkerVotes');
     if (p.id && p.plot) vs.appendRow([new Date(), String(p.id), String(p.plot), String(p.dir) === '-1' ? -1 : 1]);
