@@ -74,7 +74,8 @@ button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--line)
 .etabs{display:none;max-width:640px;margin:0 auto 10px;gap:6px;zoom:1.8}.etabs.on{display:flex}
 .etabs button{flex:1;min-height:44px;border:2px solid var(--green);background:var(--card);color:var(--green);border-radius:10px;font:700 15px var(--body);cursor:pointer}
 .etabs button[aria-selected="true"]{background:var(--green);color:#fff}
-[data-theme="dark"] .etabs button[aria-selected="true"]{color:#0F1A13}
+.etabs #tb-st{border-color:#C62828;color:#C62828}.etabs #tb-st[aria-selected="true"]{background:#C62828;color:#fff}
+[data-theme="dark"] .etabs #tb-es[aria-selected="true"]{color:#0F1A13}
 .est{max-width:640px;margin:0 auto;zoom:1.8;font-family:var(--body);color:var(--fg)}
 .est h2{font:700 19px var(--body);margin:4px 0 8px;color:var(--green)}.est h3{font:700 16px var(--body);margin:14px 0 6px;color:var(--green)}
 .est .hero{background:var(--green);color:#fff;border-radius:12px;padding:12px 14px;border-bottom:4px solid var(--gold);margin-bottom:10px}
@@ -100,7 +101,7 @@ button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--line)
 .est .sp .tag{font-size:10px;letter-spacing:.08em;font-weight:800;color:var(--mute)}.est .sp b{display:block;font-size:14.5px}.est .sp small{font-size:12.5px;color:var(--mute)}
 .secb{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto 10px;max-width:640px;padding:11px 14px;background:#1565C0;border:0;border-radius:10px;font-size:15px;color:#fff;text-align:center}.secb a{color:#fff;font-weight:800;font-size:17px;text-decoration:underline;white-space:nowrap}.secb b{letter-spacing:.08em;font-size:12px;text-transform:uppercase;color:#fff}
 </style>
-<div class="etabs" id="etabs" role="tablist"><button type="button" role="tab" id="tb-st" aria-selected="true">Statement</button><button type="button" role="tab" id="tb-es" aria-selected="false">Estate</button></div>
+<div class="etabs" id="etabs" role="tablist"><button type="button" role="tab" id="tb-es" aria-selected="false">Estate</button><button type="button" role="tab" id="tb-st" aria-selected="true">Statement</button></div>
 <div class="tog"><button id="theme" type="button">Light / Dark</button></div>
 <div class="secb"><b>Security</b> <a href="tel:+254748063420">+254 748 063 420</a></div>
 <div class="wrap">
