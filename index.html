@@ -277,7 +277,7 @@ $('theme').addEventListener('click',()=>{const r=document.documentElement;const 
   function q(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function safe(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''}
   function show(which){var e=which==='estate';tog.hidden=e;wrap.hidden=e;est.hidden=!e;tbS.setAttribute('aria-selected',!e);tbE.setAttribute('aria-selected',e);
-    try{history.replaceState(null,'',e?'#estate':location.pathname+location.search)}catch(x){}if(e){view='home';draw()}window.scrollTo(0,0)}
+    try{history.replaceState(null,'',e?'#estate':'#statement')}catch(x){}if(e){view='home';draw()}window.scrollTo(0,0)}
   tbS.onclick=function(){show('statement')};tbE.onclick=function(){show('estate')};
   fetch('estate.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){DATA=j;if(!est.hidden)draw()}).catch(function(){});
   function sponsors(){var s=(DATA.sponsors||[]).filter(function(x){return x&&x.name});
@@ -370,7 +370,7 @@ $('theme').addEventListener('click',()=>{const r=document.documentElement;const 
     if(view==='notice'){try{var up=new URLSearchParams();fd.forEach(function(v,k){if(typeof v==='string'&&k!=='bot-field')up.set(k,v)});fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).catch(function(){})}catch(e){}}
     fetch(FORMS_URL.replace(/\/+$/,'')+'/',{method:'POST',body:fd,mode:'no-cors'}).then(function(){f.reset();[].forEach.call(f.querySelectorAll('.ph img'),function(i){i.remove()});[].forEach.call(f.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed','false')});files={};say('Thank you. Your message has been sent to the committee.','ok');btn.disabled=false})
       .catch(function(){say('Could not send. Check your connection and try again.','bad');btn.disabled=false})}
-  if(location.hash==='#estate')show('estate');
+  if(location.hash!=='#statement'&&!location.search)show('estate');
 })();
 </script>
 <script>
