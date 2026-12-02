@@ -52,6 +52,8 @@ function doPost(e) {
     catch (err) { ws.getRange(wr, 10).setValue('Email failed: ' + err); }
     return ContentService.createTextOutput('ok');
   }
+  // Safety: ignore any post with no notice content (stops blank notices from unknown form types)
+  if (!p.kind && !p.date && !p.details && !p.where) return ContentService.createTextOutput('bad');
   const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB);
   const token = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
   const who = [p.name, p.phone, p.email].filter(String).join(' | ');
