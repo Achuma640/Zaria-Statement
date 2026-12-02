@@ -181,7 +181,7 @@ function navMap(u,stt){stt=stt||{c:'#C0392B',e:'#7A1F16',t:''};
   g.fillText(stt.t||('Plot '+u),16,436);g.font='bold 19px Arial,sans-serif';g.fillText('R = resident   B = building',16,396);
   mp.hidden=false;hd.hidden=true;
 }
-var LOG_ON=false; /* set true only AFTER the updated Apps Script (with the 'lookup' handler) is deployed, otherwise the old script files each log as a blank notice */
+var LOG_ON=true; /* set true only AFTER the updated Apps Script (with the 'lookup' handler) is deployed, otherwise the old script files each log as a blank notice */
 function logUse(t,pl){if(!LOG_ON)return;try{var k='zv_lg_'+t+(pl||'');if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var up=new URLSearchParams();up.set('form-name','lookup');up.set('type',t);if(pl)up.set('plot',pl);up.set('device',/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop');fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).catch(function(){})}catch(e){}}
 logUse('visit','');
 function show(raw){
