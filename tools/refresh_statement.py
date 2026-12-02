@@ -16,6 +16,9 @@ def mlabel(s):               # "Jun 26" -> "Jun 2026"
 
 def update(D, tx, sc, log=print):
     P, V, N = D["P"], D["V"], D["N"]
+    if "245" in V and "245-246" not in V:         # plots 245 and 246 are one owner: one unit (2 Dec 2026)
+        V["245-246"] = V.pop("245"); D["U"]["245-246"] = D["U"].pop("245")
+        V.pop("246", None); D["U"].pop("246", None)
     last = max(p[0] for p in P)
     have = {p[1] for p in P}
     new = []

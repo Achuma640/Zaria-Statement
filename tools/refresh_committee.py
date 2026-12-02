@@ -44,6 +44,8 @@ def units(U, sc):
     changed = []
     if "224-225" in U and "225-226" not in U:       # unit renamed 224-225 -> 225-226 (23 Nov 2026)
         U["225-226"] = U.pop("224-225"); changed.append("225-226")
+    if "245" in U and "245-246" not in U:           # plots 245 and 246 are one owner: one unit (2 Dec 2026)
+        U["245-246"] = U.pop("245"); U.pop("246", None); changed.append("245-246")
     for r in sc:
         r = r + [""] * (73 - len(r))
         u = U.get(str(r[0]))
