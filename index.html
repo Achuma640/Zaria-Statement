@@ -267,6 +267,7 @@ function monthsApplied(mine,V){
 }
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
 $('q').addEventListener('input',e=>show(e.target.value));
+{const _m=/[?&]plot=([0-9A-Za-z-]+)/.exec(location.search);if(_m){$('q').value=_m[1];show(_m[1])}}
 $('theme').addEventListener('click',()=>{const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);const n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('zv-theme',n)}catch(e){}});
 </script>
 
