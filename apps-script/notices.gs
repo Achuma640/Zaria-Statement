@@ -23,10 +23,12 @@ function doPost(e) {
     // Usage log: when someone opens the app ("visit") or looks up a plot ("lookup"). Plot number only, never a phone number.
     const ss = SpreadsheetApp.openById(SHEET_ID);
     let ls = ss.getSheetByName('Lookups');
-    if (!ls) { ls = ss.insertSheet('Lookups'); ls.appendRow(['Time', 'Type', 'Plot', 'Device']); ls.setFrozenRows(1); }
+    if (!ls) { ls = ss.insertSheet('Lookups'); ls.appendRow(['Time', 'Type', 'Plot', 'Device', 'Time zone']); ls.setFrozenRows(1); }
+    if (!ls.getRange('E1').getValue()) ls.getRange('E1').setValue('Time zone');
     const t = String(p.type) === 'visit' ? 'visit' : 'lookup';
     const pl = t === 'lookup' ? String(p.plot || '').replace(/[^0-9\-]/g, '').slice(0, 7) : '';
-    ls.appendRow([new Date(), t, pl, String(p.device || '').slice(0, 20)]);
+    const tz = String(p.tz || '').replace(/[^A-Za-z0-9_\/+\-]/g, '').slice(0, 40);   // e.g. Africa/Nairobi: a country hint only, no location asked
+    ls.appendRow([new Date(), t, pl, String(p.device || '').slice(0, 20), tz]);
     return ContentService.createTextOutput('ok');
   }
   if (p['form-name'] === 'vote') {

@@ -185,7 +185,7 @@ var LOG_ON=true; /* set true only AFTER the updated Apps Script (with the 'looku
 var _lgT=null;
 function logUse(t,pl){if(!LOG_ON)return;if(t==='lookup'){clearTimeout(_lgT);_lgT=setTimeout(function(){logUse2(t,pl)},1800);return}logUse2(t,pl)}
 function zvDev(){try{var u=navigator.userAgent||'';if(/iPhone|iPod/.test(u))return'iPhone';if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return'iPad';if(/Android/.test(u))return/Mobile/.test(u)?'Android phone':'Android tablet';if(/Windows/.test(u))return'Windows';if(/Macintosh/.test(u))return'Mac';if(/CrOS/.test(u))return'Chromebook';if(/Linux/.test(u))return'Linux';return'other'}catch(e){return'other'}}
-function logUse2(t,pl){try{var k='zv_lg_'+t+(pl||'');if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var up=new URLSearchParams();up.set('form-name','lookup');up.set('type',t);if(pl)up.set('plot',pl);up.set('device',zvDev());fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).catch(function(){})}catch(e){}}
+function logUse2(t,pl){try{var k='zv_lg_'+t+(pl||'');if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var up=new URLSearchParams();up.set('form-name','lookup');up.set('type',t);if(pl)up.set('plot',pl);up.set('device',zvDev());try{up.set('tz',Intl.DateTimeFormat().resolvedOptions().timeZone||'')}catch(e){}fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).catch(function(){})}catch(e){}}
 logUse('visit','');
 function show(raw){
   const r=resolve(raw), msg=$('msg'), out=$('out');
