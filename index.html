@@ -276,6 +276,8 @@ function monthsApplied(mine,V){
       by.set(sc[i],lbl(got,sc[i]));}
   }
   if(approx)sc.forEach(p=>by.set(p,by.get(p)+' *'));
+  const MR=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s'.-]*(20)?(\d{2})\b/i,MM=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  sc.forEach(p=>{const m=MR.exec(p[3]||'');if(m){const k=(2000+ +m[3]-2025)*12+MM.indexOf(m[1].toLowerCase())-4;if(k>=0&&k<S.length+14)by.set(p,mlab(k));}}); // month named in the payer's reference wins
   mine.forEach(p=>{if(p[7]!=='General')by.set(p,'-');});
   return {by,approx};
 }
