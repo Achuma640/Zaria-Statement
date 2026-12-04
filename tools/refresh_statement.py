@@ -67,6 +67,8 @@ def update(D, tx, sc, log=print):
         nd = int(num(row[71]) or 1) - 1
         rcvd = [num(x) for x in row[30:49]]
         rate = 5000
+        if str(row[1]).strip() and D["U"][row[0]][0] != str(row[1]).strip():       # owner name changed in the Sheet
+            log("plot", row[0], "name ->", row[1]); D["U"][row[0]][0] = str(row[1]).strip()
         if row[2] in ("Resident", "Building", "") and D["U"][row[0]][1] != row[2]:   # status changed in the Sheet
             D["U"][row[0]][1] = row[2]
             log("plot", row[0], "status ->", row[2])
