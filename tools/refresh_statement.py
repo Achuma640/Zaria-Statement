@@ -19,6 +19,12 @@ def update(D, tx, sc, log=print):
     if "245" in V and "245-246" not in V:         # plots 245 and 246 are one owner: one unit (2 Dec 2026)
         V["245-246"] = V.pop("245"); D["U"]["245-246"] = D["U"].pop("245")
         V.pop("246", None); D["U"].pop("246", None)
+    M, C = D["M"], D["C"]                          # plot -> unit and phone -> unit lookups: 245 and 246 both point at the one unit
+    for x in M:
+        if x[0] in ("245", "246") and x[1] != "245-246": x[1] = "245-246"
+    if not any(x[0] == "245-246" for x in M): M.append(["245-246", "245-246"])
+    for x in C:
+        if x[1] in ("245", "246"): x[1] = "245-246"
     last = max(p[0] for p in P)
     have = {p[1] for p in P}
     new = []
