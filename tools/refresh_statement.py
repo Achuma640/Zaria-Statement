@@ -31,6 +31,11 @@ def update(D, tx, sc, log=print):
             new.append((d, r))
     new.sort(key=lambda t: t[0])
     pu = {p: k for k in V for p in k.split("-")}
+    shp = {str(r[1]).split("_")[0]: str(r[7]).strip() for r in tx if len(r) > 7 and r[2] == "Receipt" and str(r[7]).strip()}
+    for p in P:                            # a plot corrected in the Sheet (or merged into a double-plot unit) re-keys the receipt already on the page
+        want = pu.get(shp.get(p[1], str(p[5])), shp.get(p[1], str(p[5])))
+        if want != str(p[5]):
+            log("receipt", p[1], "re-keyed", p[5], "->", want); p[5] = want
     for d, r in new:
         r = list(r); r[7] = pu.get(str(r[7]).strip(), str(r[7]))     # double-plot units are keyed e.g. "225-226"
         P.append([d.strftime("%Y-%m-%d"), r[1], num(r[3]) if num(r[3]) % 1 else int(num(r[3])), r[5], r[6],
