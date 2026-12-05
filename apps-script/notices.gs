@@ -35,12 +35,14 @@ function doPost(e) {
     // Estate party RSVP: one row per submission (the latest row for a plot is its current answer).
     const ss = SpreadsheetApp.openById(SHEET_ID);
     let rs = ss.getSheetByName('Party RSVP');
-    if (!rs) { rs = ss.insertSheet('Party RSVP'); rs.appendRow(['Time', 'Plot', 'Name', 'Phone', 'Adults', 'Children', 'Total people']); rs.setFrozenRows(1); }
+    if (!rs) { rs = ss.insertSheet('Party RSVP'); rs.appendRow(['Time', 'Plot', 'Name', 'Phone', 'Adults', 'Children', 'Total people', 'Email']); rs.setFrozenRows(1); }
     const pl = String(p.plot || '').replace(/[^0-9\-]/g, '').slice(0, 7);
     const ad = Math.max(0, Math.min(30, parseInt(p.adults, 10) || 0)), ch = Math.max(0, Math.min(30, parseInt(p.kids, 10) || 0));
     if (!pl || ad + ch === 0) return ContentService.createTextOutput('bad');
     const ph = String(p.phone || '').replace(/[^0-9+ ]/g, '').slice(0, 16);
-    rs.appendRow([new Date(), pl, String(p.name || '').slice(0, 60), ph, ad, ch, ad + ch]);
+    if (!rs.getRange('H1').getValue()) rs.getRange('H1').setValue('Email');
+    const em = String(p.email || '').trim().slice(0, 80), emOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+    rs.appendRow([new Date(), pl, String(p.name || '').slice(0, 60), ph, ad, ch, ad + ch, emOk ? em : '']);
     return ContentService.createTextOutput('ok');
   }
   if (p['form-name'] === 'vote') {

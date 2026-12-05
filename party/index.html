@@ -5,7 +5,7 @@
 .hero{background:linear-gradient(170deg,#B71C1C,#8E1B1B 60%,#12291F);padding:22px 18px 26px;text-align:center}
 .hero small{color:#FFD23F;letter-spacing:3px;font-weight:700;font-size:13px}.hero h1{font:italic 800 30px/1.1 Georgia,serif;margin:8px 0 6px}.hero p{margin:4px 0;font-size:17px;color:#FFE9A8;font-weight:700}
 .card{max-width:520px;margin:-14px auto 24px;background:#fff;color:#12291F;border-radius:18px;padding:20px 18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=text],input[type=tel],input[type=number]{width:100%;min-height:48px;padding:0 12px;font-size:17px;border:1.5px solid #c9d2c9;border-radius:10px;background:#fff;color:#12291F}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=text],input[type=tel],input[type=email],input[type=number]{width:100%;min-height:48px;padding:0 12px;font-size:17px;border:1.5px solid #c9d2c9;border-radius:10px;background:#fff;color:#12291F}
 .row{display:flex;gap:12px}.row>div{flex:1}.st{display:flex;align-items:center;gap:8px}.st button{width:48px;height:48px;border:0;border-radius:10px;background:#12291F;color:#FFD23F;font-size:26px;font-weight:700}.st input{text-align:center;flex:1;min-width:0}
 .go{width:100%;min-height:52px;margin-top:20px;border:0;border-radius:12px;background:#B71C1C;color:#fff;font-size:18px;font-weight:800}
 .tot{margin-top:14px;font-size:16px;text-align:center;font-weight:700;color:#B71C1C}.hint{font-size:13px;color:#555;margin-top:6px}
@@ -19,6 +19,7 @@ label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=
 <label for="pl">Your plot number</label><input id="pl" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 65">
 <label for="nm">Your name</label><input id="nm" type="text" autocomplete="name" placeholder="Name">
 <label for="ph">Phone (optional)</label><input id="ph" type="tel" autocomplete="tel" placeholder="07..">
+<label for="em">Email (optional)</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"><div class="hint">Add it if you would like the party details and a reminder sent to you by email.</div>
 <div class="row"><div><label>Adults</label><div class="st"><button type="button" data-t="ad" data-d="-1" aria-label="fewer adults">&minus;</button><input id="ad" type="number" value="2" min="0" max="30" inputmode="numeric"><button type="button" data-t="ad" data-d="1" aria-label="more adults">+</button></div></div>
 <div><label>Children</label><div class="st"><button type="button" data-t="ch" data-d="-1" aria-label="fewer children">&minus;</button><input id="ch" type="number" value="0" min="0" max="30" inputmode="numeric"><button type="button" data-t="ch" data-d="1" aria-label="more children">+</button></div></div></div>
 <div class="tot" id="tt"></div>
@@ -30,13 +31,13 @@ label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=
 <script>
 const $=id=>document.getElementById(id);function tot(){const a=Math.max(0,parseInt($('ad').value)||0),c=Math.max(0,parseInt($('ch').value)||0);$('tt').textContent=(a+c)+(a+c===1?' person':' people')+' in total';return[a,c]}
 document.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.value=Math.max(0,Math.min(30,(parseInt(i.value)||0)+ +b.dataset.d));tot()});$('ad').oninput=$('ch').oninput=tot;tot();
-try{const s=JSON.parse(localStorage.getItem('zv_rsvp')||'{}');if(s.pl)$('pl').value=s.pl;if(s.nm)$('nm').value=s.nm;if(s.ph)$('ph').value=s.ph}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('zv_rsvp')||'{}');if(s.pl)$('pl').value=s.pl;if(s.nm)$('nm').value=s.nm;if(s.ph)$('ph').value=s.ph;if(s.em)$('em').value=s.em}catch(e){}
 $('f').onsubmit=function(ev){ev.preventDefault();const pl=$('pl').value.replace(/[^0-9\-]/g,'').trim(),[a,c]=tot();$('er').textContent='';
  if(!pl){$('er').textContent='Please enter your plot number.';return}if(a+c<1){$('er').textContent='Please enter at least one person.';return}
- const up=new URLSearchParams();up.set('form-name','rsvp');up.set('plot',pl);up.set('name',$('nm').value.trim());up.set('phone',$('ph').value.trim());up.set('adults',a);up.set('kids',c);
+ const up=new URLSearchParams();up.set('form-name','rsvp');up.set('plot',pl);up.set('name',$('nm').value.trim());up.set('phone',$('ph').value.trim());up.set('email',$('em').value.trim());up.set('adults',a);up.set('kids',c);
  const btn=ev.target.querySelector('.go');btn.disabled=true;btn.textContent='Sending...';
  fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).then(function(){
-  try{localStorage.setItem('zv_rsvp',JSON.stringify({pl:pl,nm:$('nm').value.trim(),ph:$('ph').value.trim()}))}catch(e){}
-  $('sm').textContent='Plot '+pl+': '+a+(a===1?' adult':' adults')+' and '+c+(c===1?' child':' children')+'.';$('ac').textContent='1136#'+pl+' PARTY';$('fm').style.display='none';$('ok').style.display='block';window.scrollTo(0,0)
+  try{localStorage.setItem('zv_rsvp',JSON.stringify({pl:pl,nm:$('nm').value.trim(),ph:$('ph').value.trim(),em:$('em').value.trim()}))}catch(e){}
+  $('sm').textContent='Plot '+pl+': '+a+(a===1?' adult':' adults')+' and '+c+(c===1?' child':' children')+'.';$('ac').textContent='1136#'+pl+' PARTY';if($('em').value.trim())$('sm').textContent+=' We will email details to '+$('em').value.trim()+'.';$('fm').style.display='none';$('ok').style.display='block';window.scrollTo(0,0)
  }).catch(function(){btn.disabled=false;btn.textContent='Confirm attendance';$('er').textContent='Could not send. Please check your connection and try again.'})};
 </script></body></html>
