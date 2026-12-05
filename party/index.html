@@ -27,7 +27,7 @@ label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=
 <div class="hint" style="text-align:center">Plans changed? Just submit again: we use your latest answer.</div></form></div>
 <div class="card ok" id="ok"><div style="font-size:44px">&#127881;</div><h2>Thank you, see you there!</h2><div id="sm" style="font-size:17px"></div>
 <div class="pay">Please pay <b>KES 3,000</b> by <b>Wednesday 9 December</b>.<br>Paybill <b>820820</b><br>Account <b id="ac"></b></div>
-<div class="hint" style="margin-top:14px">Donations welcome: mbuzi (full KES 10,000, half 5,000, quarter 2,500) and drinks (mzinga).<br>Questions? Violet Kinuthia: 0721 542 225</div></div>
+<div class="hint" style="margin-top:14px">Donations welcome: mbuzi (full KES 15,000, half 7,500, quarter 3,000) and drinks (mzinga).<br>Questions? Violet Kinuthia: 0721 542 225</div></div>
 <script>
 const $=id=>document.getElementById(id);function tot(){const a=Math.max(0,parseInt($('ad').value)||0),c=Math.max(0,parseInt($('ch').value)||0);$('tt').textContent=(a+c)+(a+c===1?' person':' people')+' in total';return[a,c]}
 document.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.value=Math.max(0,Math.min(30,(parseInt(i.value)||0)+ +b.dataset.d));tot()});$('ad').oninput=$('ch').oninput=tot;tot();
