@@ -31,6 +31,18 @@ function doPost(e) {
     ls.appendRow([new Date(), t, pl, String(p.device || '').slice(0, 20), tz]);
     return ContentService.createTextOutput('ok');
   }
+  if (p['form-name'] === 'rsvp') {
+    // Estate party RSVP: one row per submission (the latest row for a plot is its current answer).
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    let rs = ss.getSheetByName('Party RSVP');
+    if (!rs) { rs = ss.insertSheet('Party RSVP'); rs.appendRow(['Time', 'Plot', 'Name', 'Phone', 'Adults', 'Children', 'Total people']); rs.setFrozenRows(1); }
+    const pl = String(p.plot || '').replace(/[^0-9\-]/g, '').slice(0, 7);
+    const ad = Math.max(0, Math.min(30, parseInt(p.adults, 10) || 0)), ch = Math.max(0, Math.min(30, parseInt(p.kids, 10) || 0));
+    if (!pl || ad + ch === 0) return ContentService.createTextOutput('bad');
+    const ph = String(p.phone || '').replace(/[^0-9+ ]/g, '').slice(0, 16);
+    rs.appendRow([new Date(), pl, String(p.name || '').slice(0, 60), ph, ad, ch, ad + ch]);
+    return ContentService.createTextOutput('ok');
+  }
   if (p['form-name'] === 'vote') {
     const vs = SpreadsheetApp.openById(SHEET_ID).getSheetByName('WorkerVotes');
     if (p.id && p.plot) vs.appendRow([new Date(), String(p.id), String(p.plot), String(p.dir) === '-1' ? -1 : 1]);

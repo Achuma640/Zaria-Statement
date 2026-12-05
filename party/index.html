@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zaria Village End of Year Party: RSVP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0F2A1D;color:#fff}
+.top{background:#141412;text-align:center;padding:14px}.top img{height:86px;max-width:90%}
+.hero{background:linear-gradient(170deg,#B71C1C,#8E1B1B 60%,#12291F);padding:22px 18px 26px;text-align:center}
+.hero small{color:#FFD23F;letter-spacing:3px;font-weight:700;font-size:13px}.hero h1{font:italic 800 30px/1.1 Georgia,serif;margin:8px 0 6px}.hero p{margin:4px 0;font-size:17px;color:#FFE9A8;font-weight:700}
+.card{max-width:520px;margin:-14px auto 24px;background:#fff;color:#12291F;border-radius:18px;padding:20px 18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=text],input[type=tel],input[type=number]{width:100%;min-height:48px;padding:0 12px;font-size:17px;border:1.5px solid #c9d2c9;border-radius:10px;background:#fff;color:#12291F}
+.row{display:flex;gap:12px}.row>div{flex:1}.st{display:flex;align-items:center;gap:8px}.st button{width:48px;height:48px;border:0;border-radius:10px;background:#12291F;color:#FFD23F;font-size:26px;font-weight:700}.st input{text-align:center;flex:1;min-width:0}
+.go{width:100%;min-height:52px;margin-top:20px;border:0;border-radius:12px;background:#B71C1C;color:#fff;font-size:18px;font-weight:800}
+.tot{margin-top:14px;font-size:16px;text-align:center;font-weight:700;color:#B71C1C}.hint{font-size:13px;color:#555;margin-top:6px}
+.ok{display:none;text-align:center}.ok h2{margin:6px 0;color:#12291F}.pay{background:#12291F;color:#fff;border-radius:12px;padding:14px;margin-top:14px;text-align:left;font-size:16px}.pay b{color:#FFD23F}
+.err{color:#B71C1C;font-weight:700;margin-top:10px;text-align:center}
+</style></head><body>
+<div class="top"><div style="color:#D4AF4F;font:italic 700 24px Georgia,serif">The Zaria Village</div></div>
+<div class="hero"><small>YOU ARE INVITED</small><h1>Estate End of Year Party</h1><p>Saturday 12 December &middot; 1:00 pm</p><p>KES 3,000 per household</p></div>
+<div class="card" id="fm"><div style="font-weight:800;font-size:19px">Will your household come?</div><div class="hint">Tell us how many will attend so we can plan the food and the games.</div>
+<form id="f" novalidate>
+<label for="pl">Your plot number</label><input id="pl" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 65">
+<label for="nm">Your name</label><input id="nm" type="text" autocomplete="name" placeholder="Name">
+<label for="ph">Phone (optional)</label><input id="ph" type="tel" autocomplete="tel" placeholder="07..">
+<div class="row"><div><label>Adults</label><div class="st"><button type="button" data-t="ad" data-d="-1" aria-label="fewer adults">&minus;</button><input id="ad" type="number" value="2" min="0" max="30" inputmode="numeric"><button type="button" data-t="ad" data-d="1" aria-label="more adults">+</button></div></div>
+<div><label>Children</label><div class="st"><button type="button" data-t="ch" data-d="-1" aria-label="fewer children">&minus;</button><input id="ch" type="number" value="0" min="0" max="30" inputmode="numeric"><button type="button" data-t="ch" data-d="1" aria-label="more children">+</button></div></div></div>
+<div class="tot" id="tt"></div>
+<button class="go" type="submit">Confirm attendance</button><div class="err" id="er"></div>
+<div class="hint" style="text-align:center">Plans changed? Just submit again: we use your latest answer.</div></form></div>
+<div class="card ok" id="ok"><div style="font-size:44px">&#127881;</div><h2>Thank you, see you there!</h2><div id="sm" style="font-size:17px"></div>
+<div class="pay">Please pay <b>KES 3,000</b> by <b>Wednesday 9 December</b>.<br>Paybill <b>820820</b><br>Account <b id="ac"></b></div>
+<div class="hint" style="margin-top:14px">Questions? Violet Kinuthia: 0721 542 225</div></div>
+<script>
+const $=id=>document.getElementById(id);function tot(){const a=Math.max(0,parseInt($('ad').value)||0),c=Math.max(0,parseInt($('ch').value)||0);$('tt').textContent=(a+c)+(a+c===1?' person':' people')+' in total';return[a,c]}
+document.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.value=Math.max(0,Math.min(30,(parseInt(i.value)||0)+ +b.dataset.d));tot()});$('ad').oninput=$('ch').oninput=tot;tot();
+try{const s=JSON.parse(localStorage.getItem('zv_rsvp')||'{}');if(s.pl)$('pl').value=s.pl;if(s.nm)$('nm').value=s.nm;if(s.ph)$('ph').value=s.ph}catch(e){}
+$('f').onsubmit=function(ev){ev.preventDefault();const pl=$('pl').value.replace(/[^0-9\-]/g,'').trim(),[a,c]=tot();$('er').textContent='';
+ if(!pl){$('er').textContent='Please enter your plot number.';return}if(a+c<1){$('er').textContent='Please enter at least one person.';return}
+ const up=new URLSearchParams();up.set('form-name','rsvp');up.set('plot',pl);up.set('name',$('nm').value.trim());up.set('phone',$('ph').value.trim());up.set('adults',a);up.set('kids',c);
+ const btn=ev.target.querySelector('.go');btn.disabled=true;btn.textContent='Sending...';
+ fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).then(function(){
+  try{localStorage.setItem('zv_rsvp',JSON.stringify({pl:pl,nm:$('nm').value.trim(),ph:$('ph').value.trim()}))}catch(e){}
+  $('sm').textContent='Plot '+pl+': '+a+(a===1?' adult':' adults')+' and '+c+(c===1?' child':' children')+'.';$('ac').textContent='1136#'+pl+' PARTY';$('fm').style.display='none';$('ok').style.display='block';window.scrollTo(0,0)
+ }).catch(function(){btn.disabled=false;btn.textContent='Confirm attendance';$('er').textContent='Could not send. Please check your connection and try again.'})};
+</script></body></html>
