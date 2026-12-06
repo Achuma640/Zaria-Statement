@@ -40,6 +40,8 @@ for row in c.iter_rows(min_row=2):
     key=row[0].value
     if key not in D['V']:miss.append(key);continue
     v=D['V'][key]
+    if len(v['ahead'])==13:  # statement now has Dec 26 as a due month: restore Nov-26-first layout
+        v=dict(v);v['ahead']=[v['disp'][18]]+list(v['ahead'])
     for m in range(18):row[1+m].value=T(v['cov'][m])
     row[20].value=v['credit']
     for m in range(14):row[21+m].value=v['rec'][m]
