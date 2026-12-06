@@ -13,9 +13,13 @@ Everything else (GitHub pages, Excel files, payment-map PDFs, residents deck, fl
 | Tendepay Import / To Add | Paste a Tendepay CSV here; To Add categorises new rows using Category Rules. |
 | Category Rules | Keyword rules for payment categories, road threshold (15,000 from 1 Jul 2026), AGM exact amount (1,000 from 1 Jun 2026). |
 | Master / Plot Register | Names, status (Resident/Building/blank), phones. Register records when a plot was bought or started building. Service charge is due only from that month. |
-| Service Charge | Per-unit monthly coverage. `AY:BQ` hold the covered flags (May 25 = AY ... Nov 26 = BQ), `W` the credit brought forward, `BT` the first month due (1 = May 2025). Months before BT show `n/a` and their flag is TRUE. |
+| Service Charge | Per-unit monthly coverage. `AY:BR` hold the covered flags (May 25 = AY ... Nov 26 = BQ, Dec 26 = BR), `W` the credit brought forward, `BT` the first month due (1 = May 2025). Months before BT show `n/a` and their flag is TRUE. |
 | Monthly Summary / Month Summary | Receipts, payments, balances by month (Feb 25 ... Nov 26, Total in X). |
 | Comments | Notes shown on the statement page and Excel files. |
+
+## Monthly activation (done for Dec 26 on 6 Dec 2026)
+A month becomes due on the 6th. On the Service Charge tab the Dec 26 columns are: `AX` received (SUMIFS by plot, Period "Dec 26"), `BR` covered flag, `BV` "shown" (D:V style, kept to the right so no existing column moved), `F3` months due = 20. Existing credit in `BU` that covered the new month was turned into the flag (BU - 5,000). Formulas that span the months (`X` total paid, `AA`/`AC`/`BS`) were extended to AX/BR.
+Code that reads the tab uses `NC=20`/`AB=19` (`allocate.py` NM, `refresh_statement.py`, page JS `NC`/`AB`); `refresh_statement.migrate()` upgrades an older page. The statement `D.V[unit]` now has `cov` 20, `disp` 19 (May 25 .. Nov 26), `ahead` 13 (`ahead[0]` = Dec 26, `ahead[j]` = month 19+j to Dec 27); `nd` = months before the unit's first due month. Next month (Jan 27) needs the same step again (new received/covered columns, NC=21). Not yet updated for Dec 26: committee/treasurer/receipts locked pages (`refresh_committee.py` still reads 18 flags), Monthly Summary / Month Summary (end at Nov 26), Excel files, maps, flyer, deck, dashboard. Known: Service Charge received columns Jul-Nov 26 (AS:AW) use `Transactions!Q` (Unit), which is blank for recent rows, so they do not show real receipts; Dec 26 (AX) uses the Plot column instead.
 
 ## Standing rules
 - A Tendepay CSV sent with no text means "update all": add only NEW transactions everywhere, then resend the Excel files and payment-map PDFs.

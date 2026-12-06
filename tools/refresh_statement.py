@@ -8,13 +8,32 @@ Existing display data is never rewritten, only extended. Dry-run unless --write.
 """
 import datetime as dt, json, re, sys
 
+NC = 20            # months on the Sheet: May 25 .. Dec 26 (Dec 26 added 6 Dec 2026)
+AB = NC - 1        # V.ahead[0] is the last Sheet month (Dec 26); ahead[j] = month AB + j, 13 entries to Dec 27
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 num = lambda s: float(str(s).replace(",", "").strip() or 0) if str(s).replace(",", "").replace(".", "").lstrip("-").strip().isdigit() else 0.0
 
 def mlabel(s):               # "Jun 26" -> "Jun 2026"
     m, y = s.split(); return "%s 20%s" % (m, y)
 
+
+def migrate(D):
+    """One-off schema step when Dec 26 became a due month (6 Dec 2026): cov 19 -> 20, disp 18 -> 19 (Nov 26 moves
+    from ahead[0] into disp[18]), ahead 14 -> 13 (ahead[0] is now Dec 26). Idempotent."""
+    P = D["P"]
+    for k, v in D["V"].items():
+        if len(v["cov"]) >= NC:
+            continue
+        old = list(v.get("ahead") or [0] * 14)
+        v["disp"] = list(v["disp"])[:18] + [old[0]]
+        v["cov"] = list(v["cov"]) + [0]      # Dec 26 coverage comes from the Sheet flag (column BR) on the next sync
+        v["ahead"] = (old[1:] + [0] * 13)[:13]
+        # a November receipt that was applied to older months must not show as November paid
+        if not v["cov"][18] and v["disp"][18] == 0 and any(p[5] == k and p[7] == "General" and p[0][:7] == "2026-11" for p in P):
+            v["disp"][18] = -1
+
 def update(D, tx, sc, log=print):
+    migrate(D)
     P, V, N = D["P"], D["V"], D["N"]
     if "245" in V and "245-246" not in V:         # plots 245 and 246 are one owner: one unit (2 Dec 2026)
         V["245-246"] = V.pop("245"); D["U"]["245-246"] = D["U"].pop("245")
@@ -58,14 +77,14 @@ def update(D, tx, sc, log=print):
         v = V.get(row[0])
         if not v and str(row[0]).strip():      # a new unit added to the Service Charge tab
             nd0 = int(num(row[71]) or 1) - 1
-            V[row[0]] = v = {"cov": [0] * 19, "credit": 0.0, "rec": [0] * 14, "master": 0, "disp": [0] * 18, "ahead": [0] * 14}
+            V[row[0]] = v = {"cov": [0] * NC, "credit": 0.0, "rec": [0] * 14, "master": 0, "disp": [0] * AB, "ahead": [0] * 13}
             if nd0: v["nd"] = nd0
             D["U"][row[0]] = [str(row[1]), row[2]]
             log("new unit added to statement page:", row[0])
         if not v:
             log("unit not on statement page:", row[0]); continue
         nd = int(num(row[71]) or 1) - 1
-        rcvd = [num(x) for x in row[30:49]]
+        rcvd = [num(x) for x in row[30:30 + NC]]
         rate = 5000
         if str(row[1]).strip() and D["U"][row[0]][0] != str(row[1]).strip():       # owner name changed in the Sheet
             log("plot", row[0], "name ->", row[1]); D["U"][row[0]][0] = str(row[1]).strip()
@@ -75,33 +94,37 @@ def update(D, tx, sc, log=print):
         v["credit"] = num(row[22]) + num(row[72])      # column W + the carried credit in BU
         if nd:
             v["nd"] = nd
-        for i in range(19):
+        for i in range(NC):
             if str(row[50 + i]).upper() == "TRUE" and i >= nd and not v["cov"][i]:
                 v["cov"][i] = 1
-                if i < 18: v["disp"][i] = rate
-                else: v["ahead"][i - 18] = rate
+                if i < AB: v["disp"][i] = rate
+                else: v["ahead"][i - AB] = rate
                 log("plot", row[0], "month", i, "newly covered")
     newahead = {}
-    for row in sc:                         # credit beyond the last Sheet month (Nov 26) -> paid-ahead months
+    for row in sc:                         # credit beyond the last Sheet month (Dec 26) -> paid-ahead months
         row = row + [""] * (73 - len(row))
         v = V.get(row[0])
         if not v:
             continue
-        if not v["cov"][18]:             # Nov 26 not yet covered: carried credit shows as part-paid Nov 26 when nothing earlier is unpaid
+        prev, v["ahead"] = v["ahead"], [0] * 13      # ahead is derived from the Sheet (Dec 26 flag + carry), so rebuild it
+        if v["cov"][AB]:
+            v["ahead"][0] = 5000
+        if not v["cov"][AB]:             # Dec 26 not yet covered: carried credit shows as part-paid Dec 26 when nothing earlier is unpaid
             nd1 = v.get("nd", 0)
-            if all(v["cov"][i] for i in range(nd1, 18)) and 0 < num(row[72]) < 5000:
+            if all(v["cov"][i] for i in range(nd1, AB)) and 0 < num(row[72]) < 5000:
                 v["ahead"][0] = num(row[72])
             continue
-        rcvd = [num(x) for x in row[30:49]]
+        rcvd = [num(x) for x in row[30:30 + NC]]
         rate = 5000
         n = int(num(row[72]) // rate)
-        for j in range(1, min(n, 13) + 1):
+        for j in range(1, min(n, 12) + 1):
             if v["ahead"][j] == 0:
                 v["ahead"][j] = rate
-                newahead.setdefault(row[0], []).append(18 + j)
-                log("plot", row[0], "paid ahead month", 18 + j)
+                if prev[j] < rate:                 # newly paid-ahead since the page was last built
+                    newahead.setdefault(row[0], []).append(AB + j)
+                    log("plot", row[0], "paid ahead month", AB + j)
         rem = num(row[72]) - n * rate        # part of a month left over: show it as part-paid in the next month
-        if 0 < rem < rate and n + 1 <= 13 and v["ahead"][n + 1] < rate:
+        if 0 < rem < rate and n + 1 <= 12 and v["ahead"][n + 1] < rate:
             v["ahead"][n + 1] = rem
     seen = " ".join(n[2] for n in N)
     plot_unit = {p: k for k in V for p in k.split("-")}
@@ -121,7 +144,7 @@ def update(D, tx, sc, log=print):
     for d, r in new:                       # receipt arrived in a month but was applied to older months
         mi = (d.year - 2025) * 12 + d.month - 5
         v = V.get(str(r[7]))
-        if v and r[9] == "General" and 14 <= mi < 18 and not v["cov"][mi] and v["disp"][mi] == 0:
+        if v and r[9] == "General" and 14 <= mi < AB and not v["cov"][mi] and v["disp"][mi] == 0:
             v["disp"][mi] = -1
     return D
 

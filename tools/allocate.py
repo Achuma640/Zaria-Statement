@@ -16,7 +16,8 @@ import argparse, json
 from datetime import datetime
 
 MONTHS = ["May 25","Jun 25","Jul 25","Aug 25","Sep 25","Oct 25","Nov 25","Dec 25","Jan 26",
-          "Feb 26","Mar 26","Apr 26","May 26","Jun 26","Jul 26","Aug 26","Sep 26","Oct 26","Nov 26"]
+          "Feb 26","Mar 26","Apr 26","May 26","Jun 26","Jul 26","Aug 26","Sep 26","Oct 26","Nov 26","Dec 26"]
+NM = len(MONTHS)               # months with a received/covered column on the Sheet (Dec 26 = AX / BR since 6 Dec 2026)
 FLAG0, RCVD0 = 50, 30          # 0-based column index of AY (May 25 flag) and AE (May 25 received)
 NOT_CHARGED = {"106", "148", "156", "194"}   # estate plots never charged service charge (194 = borehole)
 COL_BT, COL_BU = 71, 72        # 0-based index of BT (first month due) and BU (carry)
@@ -46,12 +47,12 @@ def plan(tx_rows, sc_rows, first_sc_row=7, tx_first_row=2):
         r = r + [""] * (75 - len(r))
         if not r[0] or r[0] == "TOTAL":
             continue
-        rcvd = [num(x) for x in r[RCVD0:RCVD0 + 19]]
+        rcvd = [num(x) for x in r[RCVD0:RCVD0 + NM]]
         rate = 5000
         units[r[0]] = dict(
             row=first_sc_row + i, status=r[2], rate=rate,
             nd=max(int(num(r[COL_BT]) or 1) - 1, 0),
-            flags=[truth(x) for x in r[FLAG0:FLAG0 + 19]],
+            flags=[truth(x) for x in r[FLAG0:FLAG0 + NM]],
             carry=num(r[COL_BU]), notes=[], carry0=num(r[COL_BU]), flags0=None)
     for u in units.values():
         u["flags0"] = list(u["flags"])
@@ -94,7 +95,7 @@ def plan(tx_rows, sc_rows, first_sc_row=7, tx_first_row=2):
         money = u["carry"] + num(r[3])
         got = []
         while money >= u["rate"]:
-            idx = next((m for m in range(u["nd"], 19) if not u["flags"][m]), None)
+            idx = next((m for m in range(u["nd"], NM) if not u["flags"][m]), None)
             if idx is None:
                 break
             u["flags"][idx] = True
@@ -107,7 +108,7 @@ def plan(tx_rows, sc_rows, first_sc_row=7, tx_first_row=2):
         writes.append(dict(range="Transactions!R%d" % rowno, values=[[label]]))
         applied.append((rowno, r[1], "%s %s: %s" % (key, r[3], label)))
     for k, u in units.items():
-        for m in range(19):
+        for m in range(NM):
             if u["flags"][m] != u["flags0"][m]:
                 writes.append(dict(range="'Service Charge'!%s%d" % (col(FLAG0 + m), u["row"]),
                                    values=[[u["flags"][m]]]))
