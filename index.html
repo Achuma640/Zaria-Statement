@@ -344,7 +344,7 @@ $('theme').addEventListener('click',()=>{const r=document.documentElement;const 
         fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).catch(function(){});
         mp[id]=dr;vt[id]=dr;try{localStorage.setItem('zv_wv',JSON.stringify(vt))}catch(x){}draw()}});return}
     if(view==='agm'){var a=DATA.agm||[];
-      est.innerHTML=back+'<h2>AGM minutes</h2>'+(a.length?a.map(function(x){var l=safe(x.link);return '<div class="card"><b>'+q(x.title)+'</b>'+(x.date?'<small>'+q(x.date)+'</small>':'')+(x.note?'<div style="margin-top:4px">'+q(x.note)+'</div>':'')+(l?'<div style="margin-top:6px"><a href="'+q(l)+'" target="_blank" rel="noopener" style="display:inline-block;background:var(--green);color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none">Read the minutes</a></div>':'')+'</div>'}).join(''):'<div class="card">The minutes of the last two AGMs will be added here soon.</div>');
+      est.innerHTML=back+'<h2>AGM minutes</h2>'+(a.length?a.map(function(x){var l=safe(x.link);return '<div class="card"><b>'+q(x.title)+'</b>'+(x.date?'<small>'+q(x.date)+'</small>':'')+(x.note?'<div style="margin-top:4px">'+q(x.note)+'</div>':'')+(l?'<div style="margin-top:6px"><a href="'+q(l)+'" target="_blank" rel="noopener" style="display:inline-block;background:var(--green);color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none">'+q(x.btn||'Read the minutes')+'</a></div>':'')+'</div>'}).join(''):'<div class="card">The minutes of the last two AGMs will be added here soon.</div>');
       document.getElementById('eb').onclick=function(){view='home';draw()};return}
     form(back)}
   function ics(x){
