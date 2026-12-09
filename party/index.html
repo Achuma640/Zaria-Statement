@@ -11,16 +11,38 @@ label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=
 .tot{margin-top:14px;font-size:16px;text-align:center;font-weight:700;color:#B71C1C}.hint{font-size:13px;color:#555;margin-top:6px}
 .ok{display:none;text-align:center}.ok h2{margin:6px 0;color:#12291F}.pay{background:#12291F;color:#fff;border-radius:12px;padding:14px;margin-top:14px;text-align:left;font-size:16px}.pay b{color:#FFD23F}
 .err{color:#B71C1C;font-weight:700;margin-top:10px;text-align:center}
+.opt{display:block;border:2px solid #c9d2c9;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer;font-weight:400}.opt input{margin-right:8px;transform:scale(1.3)}.opt b{display:block;font-size:17px}.opt:has(input:checked){border-color:#B71C1C;background:#fdeeee}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input[type=text],input[type=tel]{width:100%;min-height:48px;padding:0 12px;font-size:17px;border:1.5px solid #c9d2c9;border-radius:10px;background:#fff;color:#12291F}
+.go{width:100%;min-height:52px;margin-top:20px;border:0;border-radius:12px;background:#B71C1C;color:#fff;font-size:18px;font-weight:800}.err{color:#B71C1C;font-weight:700;margin-top:10px;text-align:center}
 </style></head><body>
 <div class="top"><div style="color:#D4AF4F;font:italic 700 24px Georgia,serif">The Zaria Village</div></div>
 <div class="hero"><small>IMPORTANT NOTICE</small><h1>End of Year Party cancelled</h1><p>Saturday 12 December will not go ahead</p></div>
 <div class="card" style="font-size:17px;line-height:1.45">
 <div style="font-weight:800;font-size:19px;margin-bottom:8px">We are sorry</div>
 Because of <b>low turnout</b>, we have had to cancel the Estate End of Year Party planned for Saturday 12 December at the Club House. We also apologise that it was announced so late.
-<div style="font-weight:800;font-size:19px;margin:18px 0 8px">If you already paid the KES 3,000</div>
-You will be able to choose one of two options:
-<div class="pay" style="margin-top:10px"><b>Option 1: Refund.</b> We refund the KES 3,000 you paid.</div>
-<div class="pay" style="margin-top:10px"><b>Option 2: Credit.</b> We add the KES 3,000 to your plot&rsquo;s service charge.</div>
-<div style="margin-top:18px;padding:14px;border:2px dashed #B71C1C;border-radius:12px;font-weight:700;color:#B71C1C">Please do not make any new payments. The form to choose your option will be added to this same link later tonight, so please come back to this page.</div>
+<div style="font-weight:800;font-size:19px;margin:18px 0 4px">If you already paid the KES 3,000, choose your option</div>
+<div class="hint">Please do not make any new payments.</div>
+<form id="f" novalidate>
+<label for="pl">Your plot number</label><input id="pl" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 65">
+<label for="nm">Your name</label><input id="nm" type="text" autocomplete="name" placeholder="Name">
+<label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel" placeholder="07..">
+<div style="font-weight:700;font-size:15px;margin-top:16px">Your option</div>
+<label class="opt"><input type="radio" name="o" value="REFUND"><b>Option 1: Refund</b>We refund the KES 3,000 you paid.</label>
+<label class="opt"><input type="radio" name="o" value="CREDIT"><b>Option 2: Credit</b>We add the KES 3,000 to your plot&rsquo;s service charge.</label>
+<button class="go" type="submit">Submit my option</button><div class="err" id="er"></div>
+<div class="hint" style="text-align:center">Changed your mind? Just submit again: we use your latest answer.</div></form>
+<div id="ok" style="display:none;text-align:center"><div style="font-size:44px">&#9989;</div><h2 style="margin:6px 0">Thank you</h2><div id="sm" style="font-size:17px"></div></div>
 <div class="hint" style="margin-top:14px">Questions? Violet Kinuthia: 0721 542 225</div></div>
-</body></html>
+<script>
+const $=id=>document.getElementById(id);
+try{const s=JSON.parse(localStorage.getItem('zv_rsvp')||'{}');if(s.pl)$('pl').value=s.pl;if(s.nm)$('nm').value=s.nm;if(s.ph)$('ph').value=s.ph}catch(e){}
+$('f').onsubmit=function(ev){ev.preventDefault();const pl=$('pl').value.replace(/[^0-9\-]/g,'').trim(),o=(document.querySelector('input[name=o]:checked')||{}).value;$('er').textContent='';
+ if(!pl){$('er').textContent='Please enter your plot number.';return}if(!o){$('er').textContent='Please choose Refund or Credit.';return}
+ const nm=$('nm').value.trim(),ph=$('ph').value.trim();
+ const up=new URLSearchParams();up.set('form-name','rsvp');up.set('plot',pl);up.set('name',o+' | '+nm);up.set('phone',ph);up.set('email','');up.set('adults',1);up.set('kids',0);
+ const btn=ev.target.querySelector('.go');btn.disabled=true;btn.textContent='Sending...';
+ fetch('https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',{method:'POST',body:up,mode:'no-cors'}).then(function(){
+  try{localStorage.setItem('zv_rsvp',JSON.stringify({pl:pl,nm:nm,ph:ph}))}catch(e){}
+  $('sm').textContent='Plot '+pl+': '+(o==='REFUND'?'Refund of KES 3,000.':'KES 3,000 credited to your service charge.');$('f').style.display='none';$('ok').style.display='block';window.scrollTo(0,0)
+ }).catch(function(){btn.disabled=false;btn.textContent='Submit my option';$('er').textContent='Could not send. Please check your connection and try again.'})};
+</script></body></html>
