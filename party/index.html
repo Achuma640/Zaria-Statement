@@ -37,7 +37,10 @@ Because of <b>low turnout</b>, we have had to <b>postpone</b> the Estate End of 
 const $=id=>document.getElementById(id);
 try{const s=JSON.parse(localStorage.getItem('zv_rsvp')||'{}');if(s.pl)$('pl').value=s.pl;if(s.nm)$('nm').value=s.nm;if(s.ph)$('ph').value=s.ph}catch(e){}
 $('f').onsubmit=function(ev){ev.preventDefault();const pl=$('pl').value.replace(/[^0-9\-]/g,'').trim(),o=(document.querySelector('input[name=o]:checked')||{}).value;$('er').textContent='';
- if(!pl){$('er').textContent='Please enter your plot number.';return}if(!o){$('er').textContent='Please choose Refund or Credit.';return}
+ if(!pl){$('er').textContent='Please enter your plot number.';return}
+ const PAID=[3,33,36,42,80,87,93,107,134,146,201,225,226,262,271,299,329];
+ const n=parseInt(pl,10);if(isNaN(n)||n<1||n>324){$('er').textContent='That plot number does not exist. Please enter the correct plot number.';return}
+ if(PAID.indexOf(n)<0){$('er').textContent='We have no KES 3,000 party payment recorded for plot '+n+'. Please check the plot number and enter the correct one. If you paid from another plot, use the plot you paid under.';return}if(!o){$('er').textContent='Please choose Refund or Credit.';return}
  const nm=$('nm').value.trim(),ph=$('ph').value.trim();
  const up=new URLSearchParams();up.set('form-name','rsvp');up.set('plot',pl);up.set('name',o+' | '+nm);up.set('phone',ph);up.set('email','');up.set('adults',1);up.set('kids',0);
  const btn=ev.target.querySelector('.go');btn.disabled=true;btn.textContent='Sending...';
