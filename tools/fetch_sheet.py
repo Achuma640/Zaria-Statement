@@ -7,7 +7,7 @@ from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
 SHEET = "1E9q6ot6hEpbIsJujR72FJ24i1eZcH5SWNAk930pMRfY"
-RANGES = {"transactions.json": "Transactions!A1:R3007", "service_charge.json": "'Service Charge'!A7:BU100",
+RANGES = {"transactions.json": "Transactions!A1:R3007", "service_charge.json": "'Service Charge'!A7:BU400",
           "receipt_files.json": "'Receipt Files'!A1:I3000", "notices.json": "Notices!A1:H200",
           "workers.json": "Workers!A1:F300", "worker_votes.json": "WorkerVotes!A1:D5000"}
 creds = service_account.Credentials.from_service_account_info(

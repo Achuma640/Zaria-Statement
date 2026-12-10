@@ -88,7 +88,7 @@ def plan(tx_rows, sc_rows, first_sc_row=7, tx_first_row=2):
             writes.append(dict(range="Transactions!R%d" % rowno, values=[[lab]]))
             continue
         u = units[key]
-        if u["status"] not in ("Resident", "Building"):
+        if u["status"] == "Communal":   # blank status = unoccupied plot, still charged
             writes.append(dict(range="Transactions!R%d" % rowno, values=[["not charged"]]))
             applied.append((rowno, r[1], "unit %s not charged" % key))
             continue
