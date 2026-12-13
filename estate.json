@@ -43,22 +43,7 @@
   "book",
   "notice"
  ],
- "events": [
-  {
-   "date": "2026-12-12",
-   "time": "13:00",
-   "where": "Home",
-   "title": "Party, plot 89",
-   "note": "Expected guests: 80. Parking on street"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "12:00",
-   "where": "Home",
-   "title": "Party, plot 33",
-   "note": "Expected guests: 70. Parking along estate roads…"
-  }
- ],
+ "events": [],
  "workers": [
   {
    "id": "4",
