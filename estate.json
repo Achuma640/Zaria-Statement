@@ -46,6 +46,17 @@
  "events": [],
  "workers": [
   {
+   "id": "7",
+   "trade": "Cleaners",
+   "name": "Sylvesters Munubi",
+   "phone": "0707392645",
+   "note": "He did my post construction cleaning. He also does our regular cleaning, carpet cleaning, and curtains.",
+   "by": "3",
+   "votes": 0,
+   "up": 0,
+   "down": 0
+  },
+  {
    "id": "4",
    "trade": "Electricians",
    "name": "Dickens Nampala",
