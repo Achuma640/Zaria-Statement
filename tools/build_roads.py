@@ -4,7 +4,7 @@ A vote row has Name = "ROAD1|<25 letters E/S/N, one per road>|<10 digits 0/1, ex
 Votes after the closing time are ignored. Usage: python3 tools/build_roads.py  (needs GOOGLE_SA_KEY)   or   build_roads.py rows.json"""
 import datetime, json, os, re, sys
 NR, NX, OUT = 25, 10, "roads/totals.json"
-CLOSE = datetime.datetime(2027, 1, 10, 23, 59, 59)          # Nairobi time, as shown in the Sheet
+CLOSE = datetime.datetime(2027, 1, 1, 23, 59, 59)          # Nairobi time, as shown in the Sheet
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 if len(sys.argv) > 1:
     rows = json.load(open(sys.argv[1]))["values"]

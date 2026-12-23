@@ -34,7 +34,7 @@ nav{background:#1f7a43}nav .w{display:grid;grid-template-columns:1fr 1fr;gap:10p
 nav a{display:grid;place-items:center;min-height:48px;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:800;text-decoration:none}
 nav a[aria-current]{background:#fff;color:#0c3a1e}
 </style>
-<div class="pv" id="pv">Voting closes on Sunday 10 January 2027</div>
+<div class="pv" id="pv">Voting closes on Friday 1 January 2027</div>
 <header>
   <div class="w">
     <img src="logo.png" alt="The Zaria Village: Dream it, own it, live it">
@@ -159,7 +159,7 @@ $('roads').innerHTML=R.map(([e,s,k,o],i)=>`<fieldset id="r${i}"><legend>Road ${i
 $('more').innerHTML=M.map(([s,e],i)=>`<label class="o"><input type="checkbox" id="m${i}"><span>${s}<small>${e}</small><em id="k${i}"></em></span></label>`).join('');
 $('pg').max=N;
 const val=i=>$(`r${i}E`).checked?'E':$(`r${i}S`).checked?'S':$(`r${i}N`).checked?'N':'';
-const URL_='https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',CLOSE=Date.parse('2027-01-10T23:59:59+03:00');
+const URL_='https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',CLOSE=Date.parse('2027-01-01T23:59:59+03:00');
 /* totals.json is rebuilt from the Sheet by tools/build_roads.py. This phone's own latest vote is added until the totals include it. */
 let D={n:0,t:R.map(()=>[0,0,0]),x:M.map(()=>0),updated:''},H=[];
 try{H=JSON.parse(localStorage.getItem('zv_roads_sent'))||[]}catch(e){}
@@ -208,7 +208,7 @@ $('f').addEventListener('submit',ev=>{
 });
 function thanks(){
   const c=x=>R.filter((_,i)=>val(i)===x).length;
-  $('dt').textContent=`Plot ${plot()}: you chose ${c('E')} English and ${c('S')} Swahili names, and didn't like ${c('N')}. If you change your mind, vote again before 10 January. We count your latest vote.`;
+  $('dt').textContent=`Plot ${plot()}: you chose ${c('E')} English and ${c('S')} Swahili names, and didn't like ${c('N')}. If you change your mind, vote again by 1 January. We count your latest vote.`;
   $('sum').replaceChildren(...R.map((r,i)=>{const l=document.createElement('li');const v=val(i);l.textContent=v==='N'?`${r[0]} / ${r[1]}: don't like`:`${v==='E'?r[0]:r[1]} ${r[2]}`;if(v==='N')l.className='x';return l}));
   $('dm').textContent=picks().length?'Extra names you like: '+picks().map(x=>x[0]).join(', '):'You ticked no extra names.';
   sent=true;route();$('done').focus();scrollTo(0,0);
