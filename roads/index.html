@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zaria road names vote</title>
-<meta name="description" content="Zaria Village owners: vote for the English or Swahili name of each road.">
+<meta name="description" content="Zaria Village owners: vote for the English or Swahili tree names for our roads, and see them on a live map.">
 <meta property="og:title" content="Name our roads: Zaria Village vote">
 <link rel="icon" href="../icon-192.png">
 <style>
@@ -30,7 +30,7 @@ header img{width:190px;display:block}
 header h1{color:#ffd23f;font-size:clamp(34px,9vw,52px);margin:18px 0 8px}
 header p{margin:0 0 18px;max-width:34em}
 .hill{display:block;width:100%;height:auto}
-nav{background:#1f7a43}nav .w{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:0 14px}
+nav{background:#1f7a43}nav .w{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-block:0 14px}
 nav a{display:grid;place-items:center;min-height:48px;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:800;text-decoration:none}
 nav a[aria-current]{background:#fff;color:#0c3a1e}
 </style>
@@ -39,7 +39,7 @@ nav a[aria-current]{background:#fff;color:#0c3a1e}
   <div class="w">
     <img src="logo.png" alt="The Zaria Village: Dream it, own it, live it">
     <h1>Name our roads</h1>
-    <p>Every road is named after a tree. For each road, choose the English name, the Swahili name, or neither. Each plot gets two votes, for example husband and wife.</p>
+    <p>Every road is named after a tree. For each tree, choose the English name, the Swahili name, or neither. Each plot gets two votes, for example husband and wife.</p>
   </div>
   <svg class="hill" viewBox="0 0 760 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 78Q190 36 380 70T760 58V120H0Z" fill="#14532d"/>
@@ -51,7 +51,7 @@ nav a[aria-current]{background:#fff;color:#0c3a1e}
     <g fill="#8a5a2b"><path d="M676 100l4-34h5l4 34z"/></g><path d="M682 14l22 40h-13l17 30h-52l17-30h-13z" fill="#0a6b35"/>
   </svg>
 </header>
-<nav aria-label="Pages"><div class="w"><a href="#vote" id="nv">Vote</a><a href="#results" id="nr">Results so far</a></div></nav>
+<nav aria-label="Pages"><div class="w"><a href="#vote" id="nv">Vote</a><a href="#results" id="nr">Results</a><a href="#map" id="nl">Live map</a></div></nav>
 
 <form id="f" novalidate>
 <style>
@@ -90,8 +90,9 @@ legend{float:left;width:100%;font-size:15px;font-weight:700;color:var(--soft);pa
 </div>
 
 <div class="band sec"><div class="w">
-  <h2>Choose a name for each road</h2>
+  <h2>Choose the tree names</h2>
   <p>Tap the name you prefer. If you don't like the tree at all, tap "Don't like either" and we'll look at replacing it. The votes so far show once you choose.</p>
+  <p>The winning names go on the roads in A to Z order, starting at the main gate. <a href="#map" style="color:inherit;font-weight:800">See the live map</a>.</p>
   <div id="roads"></div>
 </div></div>
 
@@ -108,7 +109,7 @@ legend{float:left;width:100%;font-size:15px;font-weight:700;color:var(--soft);pa
 progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b705}
 .go{min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--gold);color:var(--deep);font-weight:800;font-size:18px;cursor:pointer}
 </style>
-<div class="bar"><div class="w"><div><span id="pc">0 of 25 roads chosen</span><progress id="pg" max="25" value="0" aria-label="Roads chosen"></progress></div><button class="go">Send vote</button></div></div>
+<div class="bar"><div class="w"><div><span id="pc">0 of 25 names chosen</span><progress id="pg" max="25" value="0" aria-label="Names chosen"></progress></div><button class="go">Send vote</button></div></div>
 </form>
 
 <style>
@@ -123,6 +124,7 @@ progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b70
   <ul id="sum"></ul>
   <p id="dm"></p>
   <p><a class="see" href="#results">See the results so far</a></p>
+  <p><a class="see" href="#map">See the live map</a></p>
   <div class="bt"><button type="button" id="two">Second person at this plot</button><button type="button" id="back">Change my vote</button></div>
 </section>
 
@@ -136,13 +138,44 @@ progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b70
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:700;font-size:15px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 .see{display:grid;place-items:center;min-height:50px;border-radius:14px;background:var(--pick);color:var(--pickink);font-weight:800;text-decoration:none}
 </style>
+<style>
+#mp{padding-block:28px}#mp h2{font-size:34px;margin-bottom:6px}#mp h2+p{margin:0;color:var(--soft)}
+#mp .wh{display:flex;gap:10px;align-items:end;margin:16px 0 10px;flex-wrap:wrap}#mp .wh div{flex:1 1 150px}
+#mp input{width:100%;height:48px;font-size:18px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+#zm{min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--pick);background:none;color:var(--pick);font-weight:800;cursor:pointer}
+#fd{font-weight:800;min-height:1.5em;margin:0 0 8px}
+.mw{overflow:auto;border:2px solid var(--line);border-radius:16px;background:#f3efe2;max-height:min(82vh,760px)}
+.mw svg{display:block;width:100%;height:auto}.mw.big svg{width:1300px;max-width:none}
+.pl path{stroke:#fff;stroke-width:3;cursor:pointer}.pl text{font:700 20px Nunito,sans-serif;fill:#2d3a31;text-anchor:middle;display:none}.big .pl text{display:block}
+.g0{fill:#d9d6c8}.gE{fill:#f8d768}.gS{fill:#8fce9f}.gX{fill:#a9c9ec}.gZ{fill:#c9b6dc}
+.on{fill:#0c3a1e!important}.mine{fill:#c2185b!important}
+.no_ circle{fill:#0c3a1e;stroke:#fff;stroke-width:5}.no_ text{fill:#ffd23f;font:700 50px Fredoka,sans-serif;text-anchor:middle}.no_{cursor:pointer}.big .no_{display:none}
+.nm_ text{display:none;font-family:Nunito,sans-serif;font-weight:800;text-anchor:middle;fill:#0c3a1e;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.big .nm_ text{display:block}
+.gt rect{fill:#b3261e}.gt text{fill:#fff;font:800 44px Nunito,sans-serif}
+#ml{list-style:none;padding:0;margin:16px 0 0;columns:2 260px;column-gap:26px}
+#ml button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);font-weight:800;font-size:17px;cursor:pointer;padding:4px 6px}
+#ml li{break-inside:avoid}#ml b{flex:none;width:34px;height:34px;border-radius:17px;background:#0c3a1e;color:#ffd23f;display:grid;place-items:center;font-size:15px}
+#ml small{margin-left:auto;color:var(--soft);font-weight:700;text-align:right}#ml .sel{background:var(--band)}
+#mp .key i{border:1px solid #0003}
+</style>
+<section id="mp" class="w" hidden>
+  <h2>Live map</h2>
+  <p id="mn"></p>
+  <div class="wh"><div><label class="t" for="fp">Find your plot</label><input id="fp" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="Plot number"></div><button type="button" id="zm">Zoom in</button></div>
+  <p id="fd" role="status"></p>
+  <div class="mw" id="mw" tabindex="0" role="group" aria-label="Estate map"><svg id="ms" viewBox="30 90 2140 2370" role="img" aria-label="Map of the roads, numbered from the main gate. The names are listed below."></svg></div>
+  <div class="key"><span><i class="gE" style="background:#f8d768"></i>English name leads</span><span><i style="background:#8fce9f"></i>Swahili name leads</span><span><i style="background:#a9c9ec"></i>Spare tree</span><span><i style="background:#d9d6c8"></i>Tie or no votes</span></div>
+  <h2 style="font-size:27px;margin-top:30px">Roads from A to Z</h2>
+  <ul id="ml"></ul>
+</section>
+
 <section id="res" class="w" hidden>
   <h2>Results so far</h2>
   <p id="rn"></p>
   <div class="key"><span><i class="en"></i>English name</span><span><i class="sw"></i>Swahili name</span><span><i class="nn"></i>Don't like either</span></div>
   <div id="rs"><h2>Top 10 names</h2>
   <ol class="li" id="top"></ol>
-  <h2>Road by road</h2>
+  <h2>Tree by tree</h2>
   <p>A tree is replaced if more than half of the voters don't like it.</p>
   <ul class="li" id="rr"></ul>
   <h2>10 more tree names</h2>
@@ -155,7 +188,7 @@ progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b70
 const R=[["Acacia","Mgunga","Drive"],["Albizia","Mchani","Drive"],["Baobab","Mbuyu","Crescent"],["Cedar","Mwangati","Drive"],["Croton","Msenefu","Drive"],["Ebony","Mpingo","Lane"],["Fever Tree","Mvule","Close","iroko"],["Fig Tree","Mkuyu","Close"],["Jacaranda","Jakaranda","Avenue"],["Juniper","Mwembe","Lane","mango"],["Kei Apple","Mzambarau","Lane","java plum"],["Leleshwa","Mkalambati","Drive"],["Mahogany","Mkangazi","Drive"],["Milkwood","Mnguvi","Close"],["Moringa","Mzunze","Drive"],["Mugumo","Mugumo","Drive"],["Nandi Flame","Kibobakasi","Close"],["Neem","Mwarubaini","Close"],["Olive","Mzeituni","Drive"],["Podo","Mpodo","Close"],["Sandalwood","Msandali","Drive"],["Tamarind","Mkwaju","Court"],["Teak","Msaji","Road"],["Wild Fig","Mlandege","Lane"],["Wild Olive","Mkumbi","Lane"],["Yellowwood","Mkorosho","Close","cashew"]].filter(r=>r[0]!==r[1]);
 const M=[["Mnazi","Coconut"],["Mtende","Date palm"],["Mparachichi","Avocado"],["Mpera","Guava"],["Mchungwa","Orange"],["Mfenesi","Jackfruit"],["Msufi","Kapok"],["Mninga","Bloodwood"],["Mbambakofi","Pod mahogany"],["Mkoko","Mangrove"]];
 const $=i=>document.getElementById(i),N=R.length;
-$('roads').innerHTML=R.map(([e,s,k,o],i)=>`<fieldset id="r${i}"><legend>Road ${i+1} of ${N}</legend><div class="two"><label class="o"><input type="radio" name="r${i}" id="r${i}E" value="E"><span>${e} ${k}<small>English</small><em id="c${i}E"></em></span></label><label class="o"><input type="radio" name="r${i}" id="r${i}S" value="S"><span>${s} ${k}<small>Swahili${o?', a different tree ('+o+')':''}</small><em id="c${i}S"></em></span></label><label class="o no"><input type="radio" name="r${i}" id="r${i}N" value="N"><span>Don't like either<em id="c${i}N"></em></span></label></div></fieldset>`).join('');
+$('roads').innerHTML=R.map(([e,s,k,o],i)=>`<fieldset id="r${i}"><legend>Name ${i+1} of ${N}</legend><div class="two"><label class="o"><input type="radio" name="r${i}" id="r${i}E" value="E"><span>${e}<small>English</small><em id="c${i}E"></em></span></label><label class="o"><input type="radio" name="r${i}" id="r${i}S" value="S"><span>${s}<small>Swahili${o?', a different tree ('+o+')':''}</small><em id="c${i}S"></em></span></label><label class="o no"><input type="radio" name="r${i}" id="r${i}N" value="N"><span>Don't like either<em id="c${i}N"></em></span></label></div></fieldset>`).join('');
 $('more').innerHTML=M.map(([s,e],i)=>`<label class="o"><input type="checkbox" id="m${i}"><span>${s}<small>${e}</small><em id="k${i}"></em></span></label>`).join('');
 $('pg').max=N;
 const val=i=>$(`r${i}E`).checked?'E':$(`r${i}S`).checked?'S':$(`r${i}N`).checked?'N':'';
@@ -182,7 +215,7 @@ function upd(){
   let n=0;for(let i=0;i<N;i++)if(val(i)){n++;$('r'+i).classList.remove('miss')}
   const B=base(key(plot(),$('nm').value));R.forEach((_,i)=>{const v=val(i);for(const x of K)$(`c${i}${x}`).textContent=v?vs(B.t[i][x]+(v===x?1:0)):''});
   M.forEach((_,i)=>{$('k'+i).textContent=$('m'+i).checked?vs(B.x[i]+1):''});
-  $('pc').textContent=`${n} of ${N} roads chosen`;$('pg').value=n;
+  $('pc').textContent=`${n} of ${N} names chosen`;$('pg').value=n;
   const c=picks().length;$('mc').textContent=`${c} of 4 ticked.`;
   M.forEach((_,i)=>{$('m'+i).disabled=c>=4&&!$('m'+i).checked});
   save();
@@ -202,7 +235,7 @@ $('f').addEventListener('submit',ev=>{
   e.textContent=msg;e.hidden=!msg;
   if(msg){$(p>=1&&p<=400?'nm':'plot').focus();return}
   const miss=R.findIndex((_,i)=>!val(i));
-  if(miss>=0){R.forEach((_,i)=>$('r'+i).classList.toggle('miss',!val(i)));$('pc').textContent=`Please choose road ${miss+1}`;$(`r${miss}E`).focus({preventScroll:true});$('r'+miss).scrollIntoView({block:'center'});return}
+  if(miss>=0){R.forEach((_,i)=>$('r'+i).classList.toggle('miss',!val(i)));$('pc').textContent=`Please choose name ${miss+1}`;$(`r${miss}E`).focus({preventScroll:true});$('r'+miss).scrollIntoView({block:'center'});return}
   if(Date.now()>CLOSE){e.textContent='Voting has closed.';e.hidden=false;e.scrollIntoView({block:'center'});return}
   const v=R.map((_,i)=>val(i)).join(''),m=state().m,pl=plot(),b=document.querySelector('.go');
   const up=new URLSearchParams({'form-name':'rsvp',plot:pl,name:`ROAD1|${v}|${m}|${$('nm').value.trim().slice(0,16)}`,phone:'',email:'',adults:1,kids:0});
@@ -215,7 +248,7 @@ $('f').addEventListener('submit',ev=>{
 function thanks(){
   const c=x=>R.filter((_,i)=>val(i)===x).length;
   $('dt').textContent=`Plot ${plot()}: you chose ${c('E')} English and ${c('S')} Swahili names, and didn't like ${c('N')}. If you change your mind, vote again by 1 January. We count your latest vote, so use the same name.`;
-  $('sum').replaceChildren(...R.map((r,i)=>{const l=document.createElement('li');const v=val(i);l.textContent=v==='N'?`${r[0]} / ${r[1]}: don't like`:`${v==='E'?r[0]:r[1]} ${r[2]}`;if(v==='N')l.className='x';return l}));
+  $('sum').replaceChildren(...R.map((r,i)=>{const l=document.createElement('li');const v=val(i);l.textContent=v==='N'?`${r[0]} / ${r[1]}: don't like`:`${v==='E'?r[0]:r[1]}`;if(v==='N')l.className='x';return l}));
   $('dm').textContent=picks().length?'Extra names you like: '+picks().map(x=>x[0]).join(', '):'You ticked no extra names.';
   sent=true;route();$('done').focus();scrollTo(0,0);
 }
@@ -225,27 +258,57 @@ let sent=false;
 const row=(t,n,max,cls,extra)=>`<li><div class="rt"><b>${t}</b><span>${vs(n)}</span></div><div class="tr"><i class="${cls}" style="width:${max?n/max*100:0}%"></i></div>${extra||''}</li>`;
 function results(){
   const d=tot(),names=[];
-  R.forEach((r,i)=>{names.push([`${r[0]} ${r[2]}`,d.t[i].E,'en'],[`${r[1]} ${r[2]}`,d.t[i].S,'sw'])});
+  R.forEach((r,i)=>{names.push([r[0],d.t[i].E,'en'],[r[1],d.t[i].S,'sw'])});
   names.sort((a,b)=>b[1]-a[1]);
   $('rn').textContent=(d.n?`${d.n} ${d.n===1?'person has':'people have'} voted${H.length?', including you':''}.`:'No votes yet. Be the first!')+(D.updated?' Counts last updated '+new Date(D.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.':'');
   $('rs').hidden=!d.n;if(!d.n)return;
   $('top').innerHTML=names.filter(x=>x[1]).slice(0,10).map(x=>row(x[0],x[1],d.n,x[2])).join('');
-  $('rr').innerHTML=R.map((r,i)=>{const x=d.t[i],out=x.N>d.n/2,E=`${r[0]} ${r[2]}`,S=`${r[1]} ${r[2]}`;
+  $('rr').innerHTML=R.map((r,i)=>{const x=d.t[i],out=x.N>d.n/2,E=r[0],S=r[1];
     const lead=out?'Most people don\'t like it':x.E===x.S?'Tie':x.E>x.S?E+' leads':S+' leads';
     return `<li class="${out?'out':''}"><div class="rt"><b>${r[0]} / ${r[1]}</b><span>${lead}</span></div><div class="tr st"><i class="en" style="width:${x.E/d.n*100}%"></i><i class="sw" style="width:${x.S/d.n*100}%"></i><i class="nn" style="width:${x.N/d.n*100}%"></i></div><small>English ${x.E}, Swahili ${x.S}, don't like ${x.N}</small></li>`}).join('');
   const mx=Math.max(...d.x);
   $('rx').innerHTML=M.map((m,i)=>[m,d.x[i]]).sort((a,b)=>b[1]-a[1]).map(([m,n])=>row(`${m[0]} (${m[1]})`,n,mx,'sw')).join('');
 }
+/* Live map: the leading name of every tree, sorted A to Z, goes on the roads in order from the main gate. Zaria Avenue is fixed. */
+let G=null,sel=-1;
+const MIN=10; /* a disliked tree is only swapped on the map once this many people have voted */
+function leading(){
+  const d=tot(),sp=M.map((m,i)=>[m[0],d.x[i]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const a=R.map((r,i)=>{const x=d.t[i];if(d.n>=MIN&&x.N>d.n/2&&sp.length)return{n:sp.shift()[0],c:'X',w:'replaces '+r[0]};
+    return x.E===x.S?{n:r[0],c:'0',w:x.E?'tie with '+r[1]:'no votes yet'}:x.E>x.S?{n:r[0],c:'E',w:vs(x.E)}:{n:r[1],c:'S',w:vs(x.S)}});
+  a.push({n:'Mugumo',c:'0',w:'not in the vote'});
+  return a.sort((p,q)=>p.n.localeCompare(q.n)).concat({n:'Zaria',c:'Z',w:'stays the same'});
+}
+async function map(){
+  if(!G){try{G=await(await fetch('map.json')).json()}catch(e){$('mn').textContent='The map could not load. Please check your connection and try again.';return}
+    if($('plot').value&&!$('fp').value)$('fp').value=$('plot').value}
+  const L=leading(),n=tot().n,my=G.plots.find(p=>p[0]===parseInt($('fp').value,10));
+  $('mn').textContent=`${n?`Based on ${vs(n)} so far.`:'No votes yet.'} The leading names run from A to Z, starting at the main gate, so a road's name can change until voting closes.`;
+  const full=i=>L[i].n+' '+G.roads[i].t;
+  $('ms').innerHTML='<g class="pl">'+G.plots.map(p=>{let q='';for(let i=0;i<p[2].length;i+=2)q+=(i?'L':'M')+p[2][i]+' '+p[2][i+1];return `<path data-r="${p[1]}" class="g${L[p[1]].c}${sel===p[1]?' on':''}${my===p?' mine':''}" d="${q}Z"/>`}).join('')+G.plots.map(p=>`<text x="${p[3]}" y="${p[4]+7}">${p[0]}</text>`).join('')+'</g>'
+    +'<g class="gt"><rect x="60" y="1500" width="250" height="68" rx="14"/><text x="82" y="1549">Main gate</text></g>'
+    +G.roads.map((o,i)=>o.at.map(([x,y,a])=>`<g class="nm_"><text data-r="${i}" x="${x}" y="${y+10}" transform="rotate(${a} ${x} ${y})" font-size="${Math.max(20,Math.min(34,o.L/(full(i).length*.6)))}">${full(i)}</text></g>`).join('')
+      +(i<26?`<g class="no_" data-r="${i}"><circle cx="${o.at[0][0]}" cy="${o.at[0][1]}" r="42"/><text x="${o.at[0][0]}" y="${o.at[0][1]+18}">${i+1}</text></g>`:'')).join('')
+    +(!$('mw').classList.contains('big')?G.roads[26].at.slice(0,2).map(([x,y,a])=>`<text x="${x}" y="${y-14}" transform="rotate(${a} ${x} ${y})" text-anchor="middle" font-size="46" font-weight="800" fill="#0c3a1e">Zaria Avenue</text>`).slice(-1).join(''):'');
+  $('ml').innerHTML=L.map((o,i)=>`<li><button type="button" data-r="${i}" class="${sel===i?'sel':''}"><b>${i<26?i+1:'&middot;'}</b>${full(i)}<small>${o.w}</small></button></li>`).join('');
+  $('fd').textContent=my?`Plot ${my[0]} is on ${full(my[1])} for now.`:$('fp').value.trim()?'That plot is not on the map.':sel>=0?full(sel):'Tap a road or a name to find it.';
+}
+const pickRoad=e=>{const b=e.target.closest('[data-r]');if(!b)return;sel=+b.dataset.r;$('fp').value='';map();if(b.closest('#ml'))$('mw').scrollIntoView({block:'center'})};
+$('ms').onclick=pickRoad;$('ml').onclick=pickRoad;
+$('fp').oninput=()=>{sel=-1;map()};
+$('zm').onclick=()=>{const w=$('mw'),b=w.classList.toggle('big');$('zm').textContent=b?'Zoom out':'Zoom in';map();
+  if(b){const my=G&&G.plots.find(p=>p[0]===parseInt($('fp').value,10)),c=my?[my[3],my[4]]:sel>=0?G.roads[sel].at[0]:[700,1500],k=1300/2140;w.scrollTo((c[0]-30)*k-w.clientWidth/2,(c[1]-90)*k-w.clientHeight/2)}};
 function route(){
-  const z=location.hash==='#results';
-  $('f').hidden=z||sent;$('done').hidden=z||!sent;$('res').hidden=!z;
-  $('nv').toggleAttribute('aria-current',!z);$('nr').toggleAttribute('aria-current',z);
-  if(z)results();
+  const h=location.hash,z=h==='#results',g=h==='#map',v=!z&&!g;
+  $('f').hidden=!v||sent;$('done').hidden=!v||!sent;$('res').hidden=!z;$('mp').hidden=!g;
+  $('nv').toggleAttribute('aria-current',v);$('nr').toggleAttribute('aria-current',z);$('nl').toggleAttribute('aria-current',g);
+  if(z)results();if(g)map();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 let s=null;try{s=JSON.parse(localStorage.getItem('zv_roads'))}catch(e){}
 load(s);upd();route();
-fetch('totals.json?'+Date.now()).then(r=>r.json()).then(j=>{if(j.t.length===N){D=j;upd();route()}}).catch(()=>{});
+const pull=()=>fetch('totals.json?'+Date.now()).then(r=>r.json()).then(j=>{if(j.t.length===N&&j.updated!==D.updated){D=j;upd();if($('mp').hidden===false)map();if($('res').hidden===false)results()}}).catch(()=>{});
+pull();setInterval(()=>{if(!document.hidden)pull()},60000);
 }
 </script>
 </body>

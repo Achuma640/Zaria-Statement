@@ -66,3 +66,4 @@ fetch Sheet (service account, secret GOOGLE_SA_KEY) -> `allocate.py` -> `apply_p
 - Page: `roads/` (statement.zariavillage.co.ke/roads/). Votes post through the RSVP form handler and land in the Sheet tab "Party RSVP" with Name starting `ROAD1|`.
 - `.github/workflows/roads.yml` runs `tools/build_roads.py`, which publishes totals only (`roads/totals.json`). Two votes per plot (told apart by first name), latest wins for each. Closes 1 Jan 2027, 23:59 Nairobi.
 - The order of roads in `roads/index.html` must not change while voting is open.
+- Live map tab (`roads/#map`): leading names sorted A to Z are placed on the roads in the order listed in `tools/make_roads_map_data.py` (from the main gate); Zaria Avenue is fixed. Shapes are in `roads/map.json`. A tree disliked by more than half is swapped for a spare on the map only once 10 people have voted.
