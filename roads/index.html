@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaria road names vote</title>
+<meta name="description" content="Zaria Village owners: vote for the English or Swahili name of each road.">
+<meta property="og:title" content="Name our roads: Zaria Village vote">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a11);--ink:light-dark(#14231a,#eaf4ed);--soft:light-dark(#4b5e52,#a9bfb0);--band:light-dark(#eaf4ec,#12291b);--line:light-dark(#b9cfc0,#2f5540);--pick:light-dark(#14532d,#f2b705);--pickink:light-dark(#fff,#0c3a1e);--gold:#f2b705;--deep:#0c3a1e;--bad:light-dark(#b3261e,#ffb4ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap">
+</head>
+<body>
+
+<style>
+.pv{background:var(--gold);color:var(--deep);text-align:center;font-weight:800;font-size:15px;padding:8px 16px}
+header{background:var(--deep);color:#fff;padding:26px 0 0}
+header img{width:190px;display:block}
+header h1{color:#ffd23f;font-size:clamp(34px,9vw,52px);margin:18px 0 8px}
+header p{margin:0 0 18px;max-width:34em}
+.hill{display:block;width:100%;height:auto}
+nav{background:#1f7a43}nav .w{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:0 14px}
+nav a{display:grid;place-items:center;min-height:48px;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:800;text-decoration:none}
+nav a[aria-current]{background:#fff;color:#0c3a1e}
+</style>
+<div class="pv" id="pv">Voting closes on Sunday 10 January 2027</div>
+<header>
+  <div class="w">
+    <img src="logo.png" alt="The Zaria Village: Dream it, own it, live it">
+    <h1>Name our roads</h1>
+    <p>Every road is named after a tree. For each road, choose the English name, the Swahili name, or neither. One vote per plot.</p>
+  </div>
+  <svg class="hill" viewBox="0 0 760 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 78Q190 36 380 70T760 58V120H0Z" fill="#14532d"/>
+    <path d="M0 104Q250 78 480 98T760 92V120H0Z" fill="#1f7a43"/>
+    <g fill="#6b3a17"><path d="M112 100l4-52h12l4 52zM330 100l3-40h6l3 40zM556 100l6-40h16l6 40z"/></g>
+    <g fill="#3a9d5d"><ellipse cx="120" cy="44" rx="58" ry="13"/><ellipse cx="100" cy="34" rx="34" ry="9"/></g>
+    <g fill="#e2571e"><circle cx="336" cy="42" r="24"/><circle cx="318" cy="52" r="15"/><circle cx="355" cy="52" r="15"/></g>
+    <g fill="#8bc34a"><circle cx="552" cy="50" r="13"/><circle cx="569" cy="40" r="16"/><circle cx="588" cy="50" r="13"/></g>
+    <g fill="#8a5a2b"><path d="M676 100l4-34h5l4 34z"/></g><path d="M682 14l22 40h-13l17 30h-52l17-30h-13z" fill="#0a6b35"/>
+  </svg>
+</header>
+<nav aria-label="Pages"><div class="w"><a href="#vote" id="nv">Vote</a><a href="#results" id="nr">Results so far</a></div></nav>
+
+<form id="f" novalidate>
+<style>
+.who{padding-block:26px}.who h2,.sec h2{font-size:27px;margin-bottom:6px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;margin-top:12px}
+label.t{font-weight:800;font-size:15px;display:block;margin-bottom:4px}
+.fl input{width:100%;height:50px;font-size:18px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.err{color:var(--bad);font-weight:800;margin:10px 0 0}
+.sec{padding-block:28px}.band{background:var(--band)}
+.sec p{margin:0;color:var(--soft)}
+fieldset{border:0;margin:0;padding:16px 0;border-top:1px solid var(--line)}
+legend{float:left;width:100%;font-size:15px;font-weight:700;color:var(--soft);padding:0;margin-bottom:8px}
+.two{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.o{position:relative;display:block;cursor:pointer}
+.o input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.o span{display:flex;flex-direction:column;justify-content:center;min-height:68px;height:100%;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:800;font-size:19px;line-height:1.2}
+.o small{font-weight:700;font-size:14px;color:var(--soft)}
+.o input:checked+span{background:var(--pick);border-color:var(--pick);color:var(--pickink)}
+.o input:checked+span small{color:inherit}
+.o input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.o input:disabled+span{opacity:.5}
+.no{grid-column:1/-1}.no span{min-height:46px;text-align:center;font-size:16px;color:var(--soft)}
+.no input:checked+span{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+#roads{margin-top:18px}
+.o em{font-style:normal;font-weight:800;font-size:14px;margin-top:2px}.o em:empty{display:none}
+.miss legend{color:var(--bad)}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+</style>
+<div class="w who">
+  <h2>Your plot</h2>
+  <div class="fl">
+    <div><label class="t" for="plot">Plot number</label><input id="plot" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+    <div><label class="t" for="nm">Your name</label><input id="nm" maxlength="40" autocomplete="name"></div>
+  </div>
+  <p class="err" id="e1" role="alert" hidden></p>
+</div>
+
+<div class="band sec"><div class="w">
+  <h2>Choose a name for each road</h2>
+  <p>Tap the name you prefer. If you don't like the tree at all, tap "Don't like either" and we'll look at replacing it. The votes so far show once you choose.</p>
+  <div id="roads"></div>
+</div></div>
+
+<div class="w sec">
+  <h2>10 more tree names</h2>
+  <p>Tick up to 4 you like. The favourites can replace the road names that most people don't like. <b id="mc"></b></p>
+  <div class="more" id="more"></div>
+</div>
+
+<style>
+.bar{position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .w{display:flex;align-items:center;gap:16px}
+.bar div div{flex:1;font-weight:800;font-size:15px}
+progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b705}
+.go{min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--gold);color:var(--deep);font-weight:800;font-size:18px;cursor:pointer}
+</style>
+<div class="bar"><div class="w"><div><span id="pc">0 of 25 roads chosen</span><progress id="pg" max="25" value="0" aria-label="Roads chosen"></progress></div><button class="go">Send vote</button></div></div>
+</form>
+
+<style>
+#done{padding-block:34px;outline:0}#done h2{font-size:34px;margin-bottom:8px}
+#sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 22px;list-style:none;padding:0;margin:20px 0;font-weight:700}
+#sum .x{color:var(--bad)}#sum li{border-bottom:1px solid var(--line);padding:6px 0}
+#done button{min-height:50px;padding:0 24px;border-radius:14px;border:2px solid var(--pick);color:var(--pick);background:none;font-weight:800;cursor:pointer}
+</style>
+<section id="done" class="w" tabindex="-1" hidden>
+  <h2>Thank you!</h2>
+  <p id="dt"></p>
+  <ul id="sum"></ul>
+  <p id="dm"></p>
+  <p><a class="see" href="#results">See the results so far</a></p>
+  <button type="button" id="back">Change my vote</button>
+</section>
+
+<style>
+#res{padding-block:28px}#res h2{font-size:27px;margin:34px 0 6px}#res>h2:first-child{margin-top:0;font-size:34px}#res p{margin:0;color:var(--soft)}
+.li{list-style:none;padding:0;margin:14px 0 0}.li li{padding:9px 0}
+.rt{display:flex;justify-content:space-between;gap:12px;line-height:1.3}.rt span{font-weight:700;color:var(--soft);text-align:right}.rt b{font-weight:800}
+.tr{display:flex;height:16px;border-radius:8px;background:var(--band);overflow:hidden;margin-top:6px}
+.tr i{display:block}.en{background:#f2b705}.sw{background:#1f8a4c}.nn{background:#c43c32}
+.li small{font-size:14px;color:var(--soft)}.out .rt span{color:var(--bad);font-weight:800}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:700;font-size:15px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.see{display:grid;place-items:center;min-height:50px;border-radius:14px;background:var(--pick);color:var(--pickink);font-weight:800;text-decoration:none}
+</style>
+<section id="res" class="w" hidden>
+  <h2>Results so far</h2>
+  <p id="rn"></p>
+  <div class="key"><span><i class="en"></i>English name</span><span><i class="sw"></i>Swahili name</span><span><i class="nn"></i>Don't like either</span></div>
+  <div id="rs"><h2>Top 10 names</h2>
+  <ol class="li" id="top"></ol>
+  <h2>Road by road</h2>
+  <p>A tree is replaced if more than half of the voters don't like it.</p>
+  <ul class="li" id="rr"></ul>
+  <h2>10 more tree names</h2>
+  <p>The favourites replace the trees that are dropped.</p>
+  <ul class="li" id="rx"></ul></div>
+</section>
+
+<script>
+{
+const R=[["Acacia","Mgunga","Drive"],["Albizia","Mchani","Drive"],["Baobab","Mbuyu","Crescent"],["Cedar","Mwangati","Drive"],["Croton","Msenefu","Drive"],["Ebony","Mpingo","Lane"],["Fever Tree","Mvule","Close","iroko"],["Fig Tree","Mkuyu","Close"],["Jacaranda","Jakaranda","Avenue"],["Juniper","Mwembe","Lane","mango"],["Kei Apple","Mzambarau","Lane","java plum"],["Leleshwa","Mkalambati","Drive"],["Mahogany","Mkangazi","Drive"],["Milkwood","Mnguvi","Close"],["Moringa","Mzunze","Drive"],["Mugumo","Mugumo","Drive"],["Nandi Flame","Kibobakasi","Close"],["Neem","Mwarubaini","Close"],["Olive","Mzeituni","Drive"],["Podo","Mpodo","Close"],["Sandalwood","Msandali","Drive"],["Tamarind","Mkwaju","Court"],["Teak","Msaji","Road"],["Wild Fig","Mlandege","Lane"],["Wild Olive","Mkumbi","Lane"],["Yellowwood","Mkorosho","Close","cashew"]].filter(r=>r[0]!==r[1]);
+const M=[["Mnazi","Coconut"],["Mtende","Date palm"],["Mparachichi","Avocado"],["Mpera","Guava"],["Mchungwa","Orange"],["Mfenesi","Jackfruit"],["Msufi","Kapok"],["Mninga","Bloodwood"],["Mbambakofi","Pod mahogany"],["Mkoko","Mangrove"]];
+const $=i=>document.getElementById(i),N=R.length;
+$('roads').innerHTML=R.map(([e,s,k,o],i)=>`<fieldset id="r${i}"><legend>Road ${i+1} of ${N}</legend><div class="two"><label class="o"><input type="radio" name="r${i}" id="r${i}E" value="E"><span>${e} ${k}<small>English</small><em id="c${i}E"></em></span></label><label class="o"><input type="radio" name="r${i}" id="r${i}S" value="S"><span>${s} ${k}<small>Swahili${o?', a different tree ('+o+')':''}</small><em id="c${i}S"></em></span></label><label class="o no"><input type="radio" name="r${i}" id="r${i}N" value="N"><span>Don't like either<em id="c${i}N"></em></span></label></div></fieldset>`).join('');
+$('more').innerHTML=M.map(([s,e],i)=>`<label class="o"><input type="checkbox" id="m${i}"><span>${s}<small>${e}</small><em id="k${i}"></em></span></label>`).join('');
+$('pg').max=N;
+const val=i=>$(`r${i}E`).checked?'E':$(`r${i}S`).checked?'S':$(`r${i}N`).checked?'N':'';
+const URL_='https://script.google.com/macros/s/AKfycbzcIOphDkOHQFUtxE1tPJlDNk-r2zcnPBmjKfv-O41JKat3RaWrC5AbTQ43sLJgS6Zb/exec',CLOSE=Date.parse('2027-01-10T23:59:59+03:00');
+/* totals.json is rebuilt from the Sheet by tools/build_roads.py. This phone's own latest vote is added until the totals include it. */
+let D={n:0,t:R.map(()=>[0,0,0]),x:M.map(()=>0),updated:''},H=[];
+try{H=JSON.parse(localStorage.getItem('zv_roads_sent'))||[]}catch(e){}
+const vs=n=>n+(n===1?' vote':' votes'),K='ESN';
+function base(cur){ /* totals without this phone's counted vote for the current plot */
+  const u=Date.parse(D.updated)||0,p=cur||(H.at(-1)||{}).p,c=H.filter(h=>h.p===p&&h.at<=u).at(-1);
+  const t=D.t.map((x,i)=>{const y={E:x[0],S:x[1],N:x[2]};if(c&&y[c.v[i]]>0)y[c.v[i]]--;return y});
+  return{n:Math.max(0,D.n-(c?1:0)),t,x:D.x.map((k,i)=>k-(c&&c.m[i]==='1'&&k>0?1:0))};
+}
+const tot=()=>{const b=base(),l=H.at(-1);if(!l)return b;l.v.split('').forEach((k,i)=>b.t[i][k]++);l.m.split('').forEach((k,i)=>{if(k==='1')b.x[i]++});b.n++;return b};
+const plot=()=>$('plot').value.replace(/[^0-9-]/g,'').replace(/^0+(?=\d)/,'');
+const picks=()=>M.filter((_,i)=>$('m'+i).checked);
+function upd(){
+  let n=0;for(let i=0;i<N;i++)if(val(i)){n++;$('r'+i).classList.remove('miss')}
+  const B=base(plot());R.forEach((_,i)=>{const v=val(i);for(const x of K)$(`c${i}${x}`).textContent=v?vs(B.t[i][x]+(v===x?1:0)):''});
+  M.forEach((_,i)=>{$('k'+i).textContent=$('m'+i).checked?vs(B.x[i]+1):''});
+  $('pc').textContent=`${n} of ${N} roads chosen`;$('pg').value=n;
+  const c=picks().length;$('mc').textContent=`${c} of 4 ticked.`;
+  M.forEach((_,i)=>{$('m'+i).disabled=c>=4&&!$('m'+i).checked});
+  save();
+}
+const state=()=>({p:$('plot').value,n:$('nm').value,v:R.map((_,i)=>val(i)||'-').join(''),m:M.map((_,i)=>+$('m'+i).checked).join('')});
+function save(){try{localStorage.setItem('zv_roads',JSON.stringify(state()))}catch(e){}}
+function load(s){
+  if(!s)return;$('plot').value=s.p||'';$('nm').value=s.n||'';
+  if((s.v||'').length===N)R.forEach((_,i)=>{if(s.v[i]!=='-')$(`r${i}${s.v[i]}`).checked=true});
+  [...(s.m||'')].forEach((x,i)=>{if($('m'+i))$('m'+i).checked=x==='1'});
+}
+$('f').addEventListener('input',upd);
+$('f').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const p=+$('plot').value.trim().split('-')[0],e=$('e1');
+  const msg=!(p>=1&&p<=400)?'Please enter your plot number.':!$('nm').value.trim()?'Please enter your name.':'';
+  e.textContent=msg;e.hidden=!msg;
+  if(msg){$(p>=1&&p<=400?'nm':'plot').focus();return}
+  const miss=R.findIndex((_,i)=>!val(i));
+  if(miss>=0){R.forEach((_,i)=>$('r'+i).classList.toggle('miss',!val(i)));$('pc').textContent=`Please choose road ${miss+1}`;$(`r${miss}E`).focus({preventScroll:true});$('r'+miss).scrollIntoView({block:'center'});return}
+  if(Date.now()>CLOSE){e.textContent='Voting has closed.';e.hidden=false;e.scrollIntoView({block:'center'});return}
+  const v=R.map((_,i)=>val(i)).join(''),m=state().m,pl=plot(),b=document.querySelector('.go');
+  const up=new URLSearchParams({'form-name':'rsvp',plot:pl,name:`ROAD1|${v}|${m}|${$('nm').value.trim().slice(0,16)}`,phone:'',email:'',adults:1,kids:0});
+  b.disabled=true;b.textContent='Sending...';
+  fetch(URL_,{method:'POST',body:up,mode:'no-cors'}).then(()=>{
+    H=[...H,{at:Date.now(),p:pl,v,m}].slice(-6);try{localStorage.setItem('zv_roads_sent',JSON.stringify(H))}catch(e){}
+    thanks();
+  }).catch(()=>{e.textContent='Could not send. Please check your connection and try again.';e.hidden=false;e.scrollIntoView({block:'center'})}).finally(()=>{b.disabled=false;b.textContent='Send vote'});
+});
+function thanks(){
+  const c=x=>R.filter((_,i)=>val(i)===x).length;
+  $('dt').textContent=`Plot ${plot()}: you chose ${c('E')} English and ${c('S')} Swahili names, and didn't like ${c('N')}. If you change your mind, vote again before 10 January. We count your latest vote.`;
+  $('sum').replaceChildren(...R.map((r,i)=>{const l=document.createElement('li');const v=val(i);l.textContent=v==='N'?`${r[0]} / ${r[1]}: don't like`:`${v==='E'?r[0]:r[1]} ${r[2]}`;if(v==='N')l.className='x';return l}));
+  $('dm').textContent=picks().length?'Extra names you like: '+picks().map(x=>x[0]).join(', '):'You ticked no extra names.';
+  sent=true;route();$('done').focus();scrollTo(0,0);
+}
+$('back').onclick=()=>{sent=false;route();scrollTo(0,0)};
+let sent=false;
+const row=(t,n,max,cls,extra)=>`<li><div class="rt"><b>${t}</b><span>${vs(n)}</span></div><div class="tr"><i class="${cls}" style="width:${max?n/max*100:0}%"></i></div>${extra||''}</li>`;
+function results(){
+  const d=tot(),names=[];
+  R.forEach((r,i)=>{names.push([`${r[0]} ${r[2]}`,d.t[i].E,'en'],[`${r[1]} ${r[2]}`,d.t[i].S,'sw'])});
+  names.sort((a,b)=>b[1]-a[1]);
+  $('rn').textContent=(d.n?`${d.n} ${d.n===1?'plot has':'plots have'} voted${H.length?', including yours':''}.`:'No votes yet. Be the first!')+(D.updated?' Counts last updated '+new Date(D.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.':'');
+  $('rs').hidden=!d.n;if(!d.n)return;
+  $('top').innerHTML=names.filter(x=>x[1]).slice(0,10).map(x=>row(x[0],x[1],d.n,x[2])).join('');
+  $('rr').innerHTML=R.map((r,i)=>{const x=d.t[i],out=x.N>d.n/2,E=`${r[0]} ${r[2]}`,S=`${r[1]} ${r[2]}`;
+    const lead=out?'Most people don\'t like it':x.E===x.S?'Tie':x.E>x.S?E+' leads':S+' leads';
+    return `<li class="${out?'out':''}"><div class="rt"><b>${r[0]} / ${r[1]}</b><span>${lead}</span></div><div class="tr st"><i class="en" style="width:${x.E/d.n*100}%"></i><i class="sw" style="width:${x.S/d.n*100}%"></i><i class="nn" style="width:${x.N/d.n*100}%"></i></div><small>English ${x.E}, Swahili ${x.S}, don't like ${x.N}</small></li>`}).join('');
+  const mx=Math.max(...d.x);
+  $('rx').innerHTML=M.map((m,i)=>[m,d.x[i]]).sort((a,b)=>b[1]-a[1]).map(([m,n])=>row(`${m[0]} (${m[1]})`,n,mx,'sw')).join('');
+}
+function route(){
+  const z=location.hash==='#results';
+  $('f').hidden=z||sent;$('done').hidden=z||!sent;$('res').hidden=!z;
+  $('nv').toggleAttribute('aria-current',!z);$('nr').toggleAttribute('aria-current',z);
+  if(z)results();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+let s=null;try{s=JSON.parse(localStorage.getItem('zv_roads'))}catch(e){}
+load(s);upd();route();
+fetch('totals.json?'+Date.now()).then(r=>r.json()).then(j=>{if(j.t.length===N){D=j;upd();route()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

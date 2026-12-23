@@ -1,0 +1,29 @@
+name: Count road-name votes
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11,26,41,56 3-20 * * *"
+permissions:
+  contents: write
+concurrency: rebuild
+jobs:
+  count:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-auth requests
+      - env: { GOOGLE_SA_KEY: "${{ secrets.GOOGLE_SA_KEY }}" }
+        run: |
+          cp roads/totals.json /tmp/old.json
+          python3 tools/build_roads.py
+          python3 - <<'P'
+          import json, shutil
+          a, b = json.load(open('/tmp/old.json')), json.load(open('roads/totals.json'))
+          if all(a[k] == b[k] for k in 'ntx'): shutil.copy('/tmp/old.json', 'roads/totals.json')
+          P
+          git diff --quiet && echo "No new votes" && exit 0
+          git config user.name "zaria-rebuild"; git config user.email "actions@users.noreply.github.com"
+          git add roads/totals.json; git commit -qm "Road vote totals"; git pull --rebase -q; git push
