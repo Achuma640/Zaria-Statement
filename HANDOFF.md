@@ -14,7 +14,7 @@ Everything else (GitHub pages, Excel files, payment-map PDFs, residents deck, fl
 | Category Rules | Keyword rules for payment categories, road threshold (15,000 from 1 Jul 2026), AGM exact amount (1,000 from 1 Jun 2026). |
 | Master / Plot Register | Names, status (Resident/Building/blank), phones. Register records when a plot was bought or started building. Service charge is due only from that month. |
 | Service Charge | Per-unit monthly coverage. `AY:BR` hold the covered flags (May 25 = AY ... Nov 26 = BQ, Dec 26 = BR), `W` the credit brought forward, `BT` the first month due (1 = May 2025). Months before BT show `n/a` and their flag is TRUE. |
-| Monthly Summary / Month Summary | Receipts, payments, balances by month (Feb 25 ... Nov 26, Total in X). |
+| Monthly Summary / Month Summary | Receipts, payments, balances by month (Feb 25 ... Dec 26, Total in Y; a new month needs a column inserted before Total and the Month Summary ranges and dropdown extended). |
 | Comments | Notes shown on the statement page and Excel files. |
 
 ## Monthly activation (done for Dec 26 on 6 Dec 2026)
@@ -71,3 +71,5 @@ fetch Sheet (service account, secret GOOGLE_SA_KEY) -> `allocate.py` -> `apply_p
 
 ### Signs tab on the road vote page (26 Dec 2026)
 `roads/#signs` shows 30 proposed sign positions: 28 from the 14 Dec draft, plus the Mugumo/Ebony bend (29) and a welcome board with estate map at the main gate (30). Data is `signs` in `roads/map.json`, added by `tools/add_signs.py` (run it again after `make_roads_map_data.py`, which rewrites map.json without it). Names follow the votes. If map.json changes, bump the `map.json?2` number in `roads/index.html`.
+
+- Transactions columns P (Period) and Q (Unit) are array formulas in row 2: never type into them. When adding rows write A:O only; the job fills R.
