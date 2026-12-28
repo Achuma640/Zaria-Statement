@@ -73,3 +73,5 @@ fetch Sheet (service account, secret GOOGLE_SA_KEY) -> `allocate.py` -> `apply_p
 `roads/#signs` shows 31 proposed sign positions: 28 from the 14 Dec draft, plus the Mugumo/Ebony bend (29) and a welcome board with estate map at the main gate (30), and the corner of plot 320 where Leleshwa Drive starts (31). Data is `signs` in `roads/map.json`, added by `tools/add_signs.py` (run it again after `make_roads_map_data.py`, which rewrites map.json without it). Names follow the votes. If map.json changes, bump the `map.json?2` number in `roads/index.html`.
 
 - Transactions columns P (Period) and Q (Unit) are array formulas in row 2: never type into them. When adding rows write A:O only; the job fills R.
+
+- Road vote counter (28 Dec 2026): `.github/workflows/roads.yml` now loops every 5 minutes and restarts itself until 1 Jan 2027. If voting is extended, change `END` there, `CLOSE` in `tools/build_roads.py` and `CLOSE` plus the wording in `roads/index.html`.
