@@ -304,7 +304,7 @@ function leading(){
   return a.sort((p,q)=>p.n.localeCompare(q.n)).concat({n:'Zaria',c:'Z',w:'stays the same'});
 }
 async function map(){
-  if(!G){try{G=await(await fetch('map.json?3')).json()}catch(e){$('mn').textContent='The map could not load. Please check your connection and try again.';return}
+  if(!G){try{G=await(await fetch('map.json?4')).json()}catch(e){$('mn').textContent='The map could not load. Please check your connection and try again.';return}
     if($('plot').value&&!$('fp').value)$('fp').value=$('plot').value}
   const L=leading(),n=tot().n,my=G.plots.find(p=>p[0]===parseInt($('fp').value,10));
   $('mn').textContent=`${n?`Based on ${vs(n)} so far.`:'No votes yet.'} The leading names run from A to Z, starting at the main gate, so a road's name can change until voting closes.`;
@@ -328,7 +328,7 @@ let sg=-1;
 const rng=a=>{const o=[];for(const p of a){const l=o.at(-1);if(l&&l[1]===p-1)l[1]=p;else o.push([p,p])}return o.map(([a,b])=>a===b?a:a+'\u2060\u2013\u2060'+b).join(', ')};
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 async function signs(){
-  if(!G){try{G=await(await fetch('map.json?3')).json()}catch(e){$('sn').textContent='The map could not load. Please check your connection and try again.';return}}
+  if(!G){try{G=await(await fetch('map.json?4')).json()}catch(e){$('sn').textContent='The map could not load. Please check your connection and try again.';return}}
   const L=leading(),S=G.signs,full=i=>L[i].n+' '+G.roads[i].t,big=$('sw').classList.contains('big');
   const q=$('sf').value.trim(),my=G.plots.find(p=>p[0]===parseInt(q,10)),hit=(s,i)=>my?s[3].includes(my[1]):i===sg;
   $('sn').textContent=`We plan to put signs at these ${S.length} places. The positions are a draft. The names follow the votes so far, so they can change until voting closes.`;
