@@ -160,6 +160,7 @@ progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b70
 </style>
 <section id="mp" class="w" hidden>
   <h2>Live map</h2>
+  <p class="live" data-live><i></i>Live: updates every 5 minutes</p>
   <p id="mn"></p>
   <div class="wh"><div><label class="t" for="fp">Find your plot</label><input id="fp" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="Plot number"></div><button type="button" id="zm">Zoom in</button></div>
   <p id="fd" role="status"></p>
@@ -170,6 +171,7 @@ progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b70
 </section>
 
 <style>
+.live{display:flex;align-items:center;gap:9px;margin:10px 0 0!important;font-weight:800;color:var(--ink)!important}.live i{width:12px;height:12px;border-radius:50%;background:#1f9d4d;flex:none;animation:lv 1.6s infinite}@keyframes lv{50%{opacity:.25}}
 #sg{padding-block:28px}#sg h2{font-size:34px;margin-bottom:6px}#sg h2+p{margin:0;color:var(--soft)}
 #sg .wh{display:flex;gap:10px;align-items:end;margin:16px 0 10px;flex-wrap:wrap}#sg .wh div{flex:1 1 150px}
 #sg input{width:100%;height:48px;font-size:18px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -195,6 +197,7 @@ progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b70
 
 <section id="res" class="w" hidden>
   <h2>Results so far</h2>
+  <p class="live" data-live><i></i>Live: updates every 5 minutes</p>
   <p id="rn"></p>
   <div class="key"><span><i class="en"></i>English name</span><span><i class="sw"></i>Swahili name</span><span><i class="nn"></i>Don't like either</span></div>
   <div id="rs"><h2>Top 10 names</h2>
@@ -284,7 +287,7 @@ function results(){
   const d=tot(),names=[];
   R.forEach((r,i)=>{names.push([r[0],d.t[i].E,'en'],[r[1],d.t[i].S,'sw'])});
   names.sort((a,b)=>b[1]-a[1]);
-  $('rn').textContent=(d.n?`${d.n} ${d.n===1?'person has':'people have'} voted${H.length?', including you':''}.`:'No votes yet. Be the first!')+(D.updated?' Counts last updated '+new Date(D.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.':'');
+  $('rn').textContent=(d.n?`${d.n} ${d.n===1?'person has':'people have'} voted${H.length?', including you':''}.`:'No votes yet. Be the first!')+(D.updated?' Last new vote counted '+new Date(D.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.':'');
   $('rs').hidden=!d.n;if(!d.n)return;
   $('top').innerHTML=names.filter(x=>x[1]).slice(0,10).map(x=>row(x[0],x[1],d.n,x[2])).join('');
   $('rr').innerHTML=R.map((r,i)=>{const x=d.t[i],out=x.N>d.n/2,E=r[0],S=r[1];
@@ -360,6 +363,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 let s=null;try{s=JSON.parse(localStorage.getItem('zv_roads'))}catch(e){}
 load(s);upd();route();
 const pull=()=>fetch('totals.json?'+Date.now()).then(r=>r.json()).then(j=>{if(j.t.length===N&&j.updated!==D.updated){D=j;upd();if($('mp').hidden===false)map();if($('sg').hidden===false)signs();if($('res').hidden===false)results()}}).catch(()=>{});
+if(Date.now()>CLOSE)document.querySelectorAll('[data-live]').forEach(e=>e.hidden=true);
 pull();setInterval(()=>{if(!document.hidden)pull()},60000);
 }
 </script>
