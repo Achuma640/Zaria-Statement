@@ -98,7 +98,7 @@ legend{float:left;width:100%;font-size:15px;font-weight:700;color:var(--soft);pa
 
 <div class="w sec">
   <h2>10 more tree names</h2>
-  <p>Tick up to 4 you like. The favourites replace road names that people don't like. <b id="mc"></b></p>
+  <p>Tick up to 4 you like. An extra name goes on a road as soon as it has more votes than the weakest road name. <b id="mc"></b></p>
   <div class="more" id="more"></div>
 </div>
 
@@ -203,10 +203,10 @@ progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#f2b70
   <div id="rs"><h2>Top 10 names</h2>
   <ol class="li" id="top"></ol>
   <h2>Tree by tree</h2>
-  <p>An extra name replaces a tree when "Don't like either" is ahead and the extra name has more votes than both of the tree's names.</p>
+  <p>The names with the most votes get the roads. An extra name replaces the weakest tree when it has more votes than both of that tree's names.</p>
   <ul class="li" id="rr"></ul>
   <h2>10 more tree names</h2>
-  <p>The favourites replace the trees that people don't like.</p>
+  <p>These replace the weakest trees when they have more votes.</p>
   <ul class="li" id="rx"></ul></div>
 </section>
 
@@ -299,13 +299,13 @@ function results(){
 }
 /* Live map: the leading name of every tree, sorted A to Z, goes on the roads in order from the main gate. Zaria Avenue is fixed. */
 let G=null,sel=-1;
-const MIN=10; /* a disliked tree is only swapped on the map once this many people have voted */
-/* Swap when "Don't like either" is ahead and an extra name beats both of the tree's names. Swaps as many as possible: strongest extra to the strongest dropped tree, so every extra has more votes than the name it replaces. */
+const MIN=10; /* a tree is only swapped on the map once this many people have voted */
+/* The names with the most votes get the roads: the top extra name replaces the weakest tree, the next extra the next weakest, while the extra has more votes than both of that tree's names. */
 function swaps(d){
   const o={};if(d.n<MIN)return o;
   const best=i=>Math.max(d.t[i].E,d.t[i].S),sp=M.map((m,i)=>[m[0],d.x[i]]).sort((a,b)=>b[1]-a[1]);
-  const c=R.map((_,i)=>i).filter(i=>d.t[i].N>best(i)).sort((a,b)=>best(a)-best(b)||d.t[b].N-d.t[a].N);
-  for(let k=Math.min(c.length,sp.length);k;k--){const g=c.slice(0,k).reverse();if(g.every((i,j)=>sp[j][1]>best(i))){g.forEach((i,j)=>o[i]=sp[j]);break}}
+  const c=R.map((_,i)=>i).sort((a,b)=>best(a)-best(b)||d.t[b].N-d.t[a].N);
+  for(let j=0;j<sp.length&&sp[j][1]>best(c[j]);j++)o[c[j]]=sp[j];
   return o;
 }
 function leading(){
