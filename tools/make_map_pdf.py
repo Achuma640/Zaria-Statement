@@ -62,6 +62,7 @@ def draw_label(d, poly, text, letter, fg):
 def main(outdir):
     cls, counts = classify()
     last = dt.datetime.strptime(max(p[0] for p in D["P"]), "%Y-%m-%d")
+    due = last if last.day > 5 else last - __import__('datetime').timedelta(days=last.day)  # a month is due only after the 5th
     over = Image.new("RGBA", base.size, (0, 0, 0, 0)); d = ImageDraw.Draw(over)
     for p, (c, letter) in cls.items():
         d.polygon([tuple(q) for q in POLY[p]], fill=COL[c] + (235,), outline=(60, 30, 25, 255), width=2)
@@ -73,7 +74,7 @@ def main(outdir):
     d.rectangle([1240, 2185, 2255, 2515], outline=(0, 0, 0), width=3, fill=(255, 255, 255, 255))
     lab = [("never", "Living or building, never paid: %d plots"), ("red", "5 or more months unpaid: %d plots"),
            ("yellow", "1 to 4 months unpaid: %d plots"),
-           ("green", "Up to date (paid to %s'%s): %%d plots" % (MN[last.month - 1], str(last.year)[2:]))]
+           ("green", "Up to date (paid to %s'%s): %%d plots" % (MN[due.month - 1], str(due.year)[2:]))]
     y = 2198
     for c, t in lab:
         d.rectangle([1270, y, 1315, y + 42], fill=COL[c], outline=(0, 0, 0), width=2)
@@ -83,7 +84,7 @@ def main(outdir):
     d.text((1270, y + 8), "R = living here   B = building", font=font(28), fill=(0, 0, 0), anchor="lm")
     head = Image.new("RGBA", (img.width, 190), (255, 255, 255, 255)); h = ImageDraw.Draw(head)
     h.text((60, 80), "Zaria Village: Service charge payment map", font=font(74), fill=(0, 0, 0), anchor="lm")
-    h.text((60, 148), "May 2025 to %s %d, position at %d %s %d" % (MN[last.month - 1], last.year, last.day, MN[last.month - 1], last.year),
+    h.text((60, 148), "May 2025 to %s %d, position at %d %s %d" % (MN[due.month - 1], due.year, last.day, MN[last.month - 1], last.year),
            font=font(36), fill=(80, 80, 80), anchor="lm")
     final = Image.new("RGB", (img.width, img.height + 190), "white")
     final.paste(head.convert("RGB"), (0, 0)); final.paste(img.convert("RGB"), (0, 190))
